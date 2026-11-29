@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Mistake Logger</title>
+  <style>
+    /* Default CSS variables (Clean Cool Theme) */
+    :root {
+      --bg-color: #f4f4f9;
+      --card-bg: #ffffff;
+      --accent: #2563eb;
+      --accent-hover: #1d4ed8;
+      --text-main: #1e293b;
+    }
+
+    /* Warm Yellow Theme overrides when 'warm-theme' class is added to body */
+    body.warm-theme {
+      --bg-color: #fef9c3;
+      --card-bg: #fffbeb;
+      --accent: #d97706;
+      --accent-hover: #b45309;
+      --text-main: #451a03;
+    }
+
+    body {
+      font-family: system-ui, sans-serif;
+      max-width: 600px;
+      margin: 40px auto;
+      padding: 0 20px;
+      background: var(--bg-color);
+      color: var(--text-main);
+      transition: background 0.25s ease;
+    }
+
+    .top-bar { display: flex; justify-content: flex-end; margin-bottom: 12px; }
+    .theme-btn {
+      width: auto;
+      padding: 8px 14px;
+      font-size: 0.85rem;
+      background: #eab308;
+      color: #422006;
+      border-radius: 999px;
+    }
+    .theme-btn:hover { background: #ca8a04; }
+
+    .card {
+      background: var(--card-bg);
+      padding: 20px;
+      border-radius: 8px;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.08);
+      margin-bottom: 20px;
+    }
+
+    input, textarea, select, button { width: 100%; margin: 8px 0; padding: 10px; box-sizing: border-box; }
+    button { background: var(--accent); color: white; border: none; border-radius: 4px; cursor: pointer; font-weight: bold; }
+    button:hover { background: var(--accent-hover); }
+
+    /* Centered search bar */
+    .search-wrapper { display: flex; justify-content: center; margin: 0 auto 20px auto; }
+    #searchInput {
+      width: 100%;
+      max-width: 420px;
+      margin: 0;
+      padding: 10px 14px;
+      border: 1px solid #cbd5e1;
+      border-radius: 999px;
+      background: var(--card-bg);
+      font-size: 0.95rem;
+      text-align: center;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.06);
+      outline: none;
+    }
+    #searchInput:focus { border-color: var(--accent); text-align: left; }
+
+    /* Entry card layout with Delete button on the right */
+    .entry {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+      border-left: 4px solid var(--accent);
+      padding-left: 12px;
+      margin-bottom: 15px;
+    }
+    .delete-btn {
+      width: auto;
+      margin: 0;
+      padding: 6px 10px;
+      background: #ef4444;
+      font-size: 0.8rem;
+    }
+    .delete-btn:hover { background: #dc2626; }
+  </style>
+</head>
+<body>
+
+  <div class="top-bar">
+    <button class="theme-btn" id="themeBtn" onclick="toggleTheme()">Warm Yellow Mode</button>
+  </div>
+
+  <div class="card">
+    <h2>Club Mistake Log</h2>
+    <select id="category">
+      <option value="Study / Revision">Study / Revision</option>
+      <option value="Project Work">Project Work</option>
+      <option value="Time Management">Time Management</option>
+    </select>
+    <input type="text" id="mistakeInput" placeholder="What went wrong?" required>
+    <textarea id="lessonInput" placeholder="What did you learn / how will you fix it?" rows="3"></textarea>
+    <button onclick="addLog()">Log Mistake</button>
+  </div>
+
+  <div class="search-wrapper">
+    <input type="search" id="searchInput" placeholder="Search logged mistakes..." oninput="filterLogs()">
+  </div>
+
+  <div class="card">
+    <h3>Logged Entries</h3>
+    <div id="logList"></div>
+  </div>
+
+  <script>
+    // 1. Load saved mistakes from localStorage when the page opens
+    let logs = JSON.parse(localStorage.getItem('clubMistakeLogs')) || [];
+
+    // Restore warm theme if it was active before refresh
+    if (localStorage.getItem('warmTheme') === 'true') {
+      document.body.classList.add('warm-theme');
+      document.getElementById('themeBtn').textContent = 'Default Cool Mode';
+    }
+
+    function saveLogs() {
+      localStorage.setItem('clubMistakeLogs', JSON.stringify(logs));
+    }
+
+    function renderLogs() {
+      const logList = document.getElementById('logList');
+      logList.innerHTML = '';
+
+      logs.forEach(log => {
+        const entry = document.createElement('div');
+        entry.className = 'entry';
+        entry.innerHTML = `
+          <div>
+            <strong>[${log.category}] ${log.mistake}</strong>
+            <p style="margin: 6px 0 0 0;"><em>Lesson:</em> ${log.lesson || 'No lesson noted.'}</p>
+          </div>
+          <button class="delete-btn" onclick="deleteLog(${log.id})">Delete</button>
+        `;
+        logList.appendChild(entry);
+      });
+
+      filterLogs();
+    }
+
+    function addLog() {
+      const category = document.getElementById('category').value;
+      const mistake = document.getElementById('mistakeInput').value.trim();
+      const lesson = document.getElementById('lessonInput').value.trim();
+
+      if (!mistake) return alert("Please enter a mistake first!");
+
+      // Create an object with a unique timestamp ID and add it to the front
+      logs.unshift({ id: Date.now(), category, mistake, lesson });
+      saveLogs();
+      renderLogs();
+
+      document.getElementById('mistakeInput').value = '';
+      document.getElementById('lessonInput').value = '';
+    }
+
+    function deleteLog(id) {
+      // Keep every log EXCEPT the one matching the clicked ID
+      logs = logs.filter(log => log.id !== id);
+      saveLogs();
+      renderLogs();
+    }
+
+    function toggleTheme() {
+      const isWarm = document.body.classList.toggle('warm-theme');
+      localStorage.setItem('warmTheme', isWarm);
+      document.getElementById('themeBtn').textContent = isWarm ? 'Default Cool Mode' : 'Warm Yellow Mode';
+    }
+
+    function filterLogs() {
+      const query = document.getElementById('searchInput').value.toLowerCase().trim();
+      const entries = document.querySelectorAll('#logList .entry');
+
+      entries.forEach(entry => {
+        const text = entry.textContent.toLowerCase();
+        entry.style.display = text.includes(query) ? 'flex' : 'none';
+      });
+    }
+
+    // Draw saved entries on initial page load
+    renderLogs();
+  </script>
+
+</body>
+</html>
