@@ -8,38 +8,230 @@
     :root {
       --bg-color: #f4f4f9;
       --card-bg: #ffffff;
+      --sidebar-bg: #eef2ff;
       --accent: #2563eb;
       --accent-hover: #1d4ed8;
       --text-main: #1e293b;
       --border-color: #e2e8f0;
+      --sticky-bg: #fef08a;
+      --sticky-text: #422006;
+      --landing-grad: linear-gradient(135deg, #1d4ed8 0%, #2563eb 45%, #06b6d4 100%);
     }
 
     /* Warm Yellow Theme overrides */
     body.warm-theme {
       --bg-color: #fef9c3;
       --card-bg: #fffbeb;
+      --sidebar-bg: #fef08a;
       --accent: #d97706;
       --accent-hover: #b45309;
       --text-main: #451a03;
       --border-color: #fde68a;
+      --sticky-bg: #fde047;
+      --sticky-text: #451a03;
+      --landing-grad: linear-gradient(135deg, #b45309 0%, #d97706 50%, #facc15 100%);
     }
+
+    * { box-sizing: border-box; }
 
     body {
       font-family: system-ui, sans-serif;
-      max-width: 600px;
-      margin: 40px auto;
-      padding: 0 20px;
+      margin: 0;
       background: var(--bg-color);
       color: var(--text-main);
       transition: background 0.25s ease;
+      overflow-x: hidden;
     }
 
-    /* Top bar with Settings gear button */
-    .top-bar { display: flex; justify-content: flex-end; margin-bottom: 12px; }
+    /* App Shell */
+    .app-layout {
+      min-height: 100vh;
+      position: relative;
+    }
+
+    /* Invisible Left-Edge Hover Trigger Zone */
+    .sidebar-hover-zone {
+      position: fixed;
+      top: 0;
+      left: 0;
+      bottom: 0;
+      width: 24px;
+      z-index: 95;
+    }
+
+    /* Hidden-by-default Overlay Sidebar */
+    .sidebar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      bottom: 0;
+      width: 245px;
+      background: var(--sidebar-bg);
+      border-right: 1px solid var(--border-color);
+      padding: 20px 14px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 16px;
+      z-index: 98;
+      box-shadow: 6px 0 24px rgba(15, 23, 42, 0.16);
+      transform: translateX(-100%);
+      transition: transform 0.26s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .sidebar.open {
+      transform: translateX(0);
+    }
+
+    .sidebar-top {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .sidebar-brand {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-weight: 800;
+      font-size: 1.05rem;
+      padding: 6px 10px 14px 10px;
+      border-bottom: 1px solid var(--border-color);
+      margin-bottom: 6px;
+    }
+    .sidebar-close-btn {
+      width: auto;
+      margin: 0;
+      padding: 2px 8px;
+      background: transparent;
+      color: var(--text-main);
+      font-size: 1.15rem;
+      border-radius: 6px;
+    }
+    .sidebar-close-btn:hover {
+      background: rgba(0, 0, 0, 0.06);
+    }
+
+    .nav-item {
+      width: 100%;
+      margin: 0;
+      padding: 10px 12px;
+      border-radius: 8px;
+      background: transparent;
+      color: var(--text-main);
+      text-align: left;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .nav-item:hover {
+      background: rgba(0, 0, 0, 0.05);
+    }
+    .nav-item.active {
+      background: var(--accent);
+      color: #ffffff;
+    }
+    .nav-count {
+      font-size: 0.75rem;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: rgba(0, 0, 0, 0.12);
+    }
+
+    /* Bottom-Left Account Box in Sidebar */
+    .sidebar-account {
+      padding: 12px;
+      border-radius: 10px;
+      background: var(--card-bg);
+      border: 1px solid var(--border-color);
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.05);
+    }
+    .account-header {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 8px;
+    }
+    .account-avatar {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: var(--accent);
+      color: #ffffff;
+      font-weight: 800;
+      font-size: 0.9rem;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .account-name {
+      font-weight: 700;
+      font-size: 0.9rem;
+      line-height: 1.2;
+      word-break: break-word;
+    }
+    .account-sub {
+      font-size: 0.75rem;
+      opacity: 0.75;
+      margin-top: 2px;
+    }
+    .account-actions {
+      display: flex;
+      gap: 6px;
+      margin-top: 8px;
+    }
+    .account-actions button {
+      margin: 0;
+      padding: 6px 8px;
+      font-size: 0.78rem;
+      flex: 1;
+    }
+    .secondary-btn {
+      background: transparent !important;
+      color: var(--text-main) !important;
+      border: 1px solid var(--border-color) !important;
+    }
+    .secondary-btn:hover {
+      background: rgba(0, 0, 0, 0.05) !important;
+    }
+
+    /* Floating Top Bar (works over full-screen landing AND workspace pages) */
+    .top-bar {
+      position: fixed;
+      top: 16px;
+      left: 20px;
+      right: 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      z-index: 85;
+      pointer-events: none;
+    }
+    .top-bar button {
+      pointer-events: auto;
+    }
+
+    .menu-toggle-btn {
+      width: auto;
+      margin: 0;
+      padding: 8px 14px;
+      background: var(--card-bg);
+      color: var(--text-main);
+      border: 1px solid var(--border-color);
+      border-radius: 999px;
+      font-size: 0.95rem;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    }
+    .menu-toggle-btn:hover {
+      background: var(--card-bg);
+      border-color: var(--accent);
+    }
+
     .settings-icon-btn {
       width: auto;
       margin: 0;
-      padding: 8px 12px;
+      padding: 8px 14px;
       background: var(--card-bg);
       color: var(--text-main);
       border: 1px solid var(--border-color);
@@ -48,7 +240,7 @@
       align-items: center;
       gap: 6px;
       font-size: 0.9rem;
-      box-shadow: 0 2px 5px rgba(0,0,0,0.06);
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
       transition: transform 0.2s ease, border-color 0.2s ease;
     }
     .settings-icon-btn:hover {
@@ -63,16 +255,112 @@
       transform: rotate(45deg);
     }
 
-    /* Settings Modal Overlay */
+    /* FULL-SCREEN LANDING PAGE */
+    #page-home {
+      width: 100vw;
+      min-height: 100vh;
+      background: var(--landing-grad);
+      color: #ffffff;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 80px 24px 40px 24px;
+      gap: 22px;
+    }
+    .landing-badge {
+      font-size: 0.82rem;
+      font-weight: 800;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      padding: 7px 16px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.18);
+      backdrop-filter: blur(4px);
+    }
+    .landing-greeting {
+      margin: 0;
+      font-size: clamp(2.4rem, 7vw, 4.4rem);
+      font-weight: 900;
+      letter-spacing: 0.03em;
+      line-height: 1.15;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+    }
+    .role-cycle-word {
+      display: inline-flex;
+      gap: 2px;
+      padding: 4px 16px;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.2);
+    }
+    .spin-letter {
+      display: inline-block;
+      animation: letterSpinUp 0.55s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+    }
+    @keyframes letterSpinUp {
+      0% {
+        opacity: 0;
+        transform: translateY(22px) rotateX(90deg) scale(0.8);
+      }
+      65% {
+        opacity: 1;
+        transform: translateY(-4px) rotateX(-12deg) scale(1.06);
+      }
+      100% {
+        opacity: 1;
+        transform: translateY(0) rotateX(0deg) scale(1);
+      }
+    }
+    .landing-subtitle {
+      max-width: 520px;
+      margin: 0;
+      font-size: 1.08rem;
+      line-height: 1.55;
+      color: rgba(255, 255, 255, 0.92);
+    }
+    .start-logging-btn {
+      width: auto;
+      margin: 10px 0 0 0;
+      padding: 18px 42px;
+      font-size: 1.2rem;
+      font-weight: 800;
+      border-radius: 999px;
+      background: #ffffff;
+      color: #0f172a;
+      box-shadow: 0 12px 26px rgba(0, 0, 0, 0.24);
+      transition: transform 0.22s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.22s ease;
+    }
+    .start-logging-btn:hover {
+      background: #ffffff;
+      transform: translateY(-3px) scale(1.04);
+      box-shadow: 0 16px 32px rgba(0, 0, 0, 0.3);
+    }
+    .start-logging-btn:active {
+      transform: scale(0.97);
+    }
+
+    /* Inner Workspace Container (Log, Subjects, Energy Line) */
+    .workspace-container {
+      max-width: 820px;
+      margin: 0 auto;
+      padding: 76px 20px 44px 20px;
+    }
+
+    /* Shared Modal / Expanded Overlay */
     .modal-overlay {
       display: none;
       position: fixed;
       inset: 0;
-      background: rgba(15, 23, 42, 0.5);
+      background: rgba(15, 23, 42, 0.55);
       justify-content: center;
       align-items: center;
       padding: 20px;
-      z-index: 100;
+      z-index: 110;
     }
     .modal-overlay.open {
       display: flex;
@@ -81,10 +369,12 @@
       background: var(--card-bg);
       color: var(--text-main);
       width: 100%;
-      max-width: 400px;
+      max-width: 420px;
       padding: 24px;
       border-radius: 12px;
       box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+      max-height: 90vh;
+      overflow-y: auto;
     }
     .modal-header {
       display: flex;
@@ -105,12 +395,81 @@
     }
     .close-btn:hover { background: rgba(0,0,0,0.06); }
 
+    /* Single Expanded Entry Card (75% of screen) */
+    .expanded-entry-card {
+      width: 75vw;
+      height: 75vh;
+      max-width: none;
+      overflow-y: auto;
+      padding: 28px;
+      border-radius: 14px;
+      border-left: 6px solid var(--accent);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 20px;
+    }
+    .expanded-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+    .expanded-category {
+      display: inline-block;
+      font-size: 0.85rem;
+      font-weight: bold;
+      color: var(--accent);
+    }
+    .subject-tag {
+      display: inline-block;
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: rgba(37, 99, 235, 0.12);
+      color: var(--accent);
+    }
+    body.warm-theme .subject-tag {
+      background: rgba(217, 119, 6, 0.16);
+    }
+    .expanded-title {
+      margin: 0 0 16px 0;
+      font-size: 1.6rem;
+      line-height: 1.3;
+    }
+    .expanded-lesson {
+      margin: 0;
+      font-size: 1.05rem;
+      line-height: 1.6;
+      white-space: pre-wrap;
+    }
+    .expanded-image {
+      margin-top: 18px;
+      max-width: 100%;
+      max-height: 36vh;
+      border-radius: 10px;
+      object-fit: contain;
+      border: 1px solid var(--border-color);
+    }
+    .expanded-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border-color);
+      font-size: 0.85rem;
+      opacity: 0.85;
+    }
+
     .setting-row {
       display: flex;
       justify-content: space-between;
       align-items: center;
       padding: 12px 0;
       border-bottom: 1px solid var(--border-color);
+      gap: 12px;
     }
     .setting-row:last-child { border-bottom: none; }
     .setting-row button { width: auto; margin: 0; padding: 8px 14px; font-size: 0.85rem; }
@@ -126,9 +485,111 @@
       margin-bottom: 20px;
     }
 
-    input, textarea, select, button { width: 100%; margin: 8px 0; padding: 10px; box-sizing: border-box; }
+    .form-row-two {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    input, textarea, select, button { width: 100%; margin: 8px 0; padding: 10px; }
+    .form-row-two select, .form-row-two input { margin: 8px 0; }
+
     button { background: var(--accent); color: white; border: none; border-radius: 4px; cursor: pointer; font-weight: bold; }
     button:hover { background: var(--accent-hover); }
+
+    /* Bottom-left image upload button with animated plus sign */
+    .form-actions {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-top: 8px;
+      flex-wrap: wrap;
+    }
+    .image-upload-btn {
+      width: 44px;
+      height: 44px;
+      margin: 0;
+      padding: 0;
+      border-radius: 50%;
+      background: var(--card-bg);
+      color: var(--accent);
+      border: 2px dashed var(--accent);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1), background-color 0.2s ease, border-style 0.2s ease;
+    }
+    .image-upload-btn:hover {
+      background: var(--accent);
+      color: #ffffff;
+      border-style: solid;
+      transform: scale(1.08);
+    }
+    .image-upload-btn:active {
+      transform: scale(0.95);
+    }
+    .plus-icon {
+      font-size: 1.5rem;
+      line-height: 1;
+      font-weight: 600;
+      display: inline-block;
+      transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+    .image-upload-btn:hover .plus-icon {
+      transform: rotate(90deg) scale(1.1);
+    }
+    .image-upload-btn.has-image {
+      background: var(--accent);
+      color: #ffffff;
+      border-style: solid;
+    }
+    .image-upload-btn.has-image .plus-icon {
+      transform: rotate(45deg);
+    }
+
+    .image-preview-chip {
+      display: none;
+      align-items: center;
+      gap: 8px;
+      padding: 4px 10px 4px 4px;
+      border-radius: 999px;
+      border: 1px solid var(--border-color);
+      background: rgba(0, 0, 0, 0.03);
+      font-size: 0.8rem;
+      animation: popIn 0.25s ease;
+    }
+    .image-preview-chip.visible {
+      display: inline-flex;
+    }
+    .image-preview-chip img {
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      object-fit: cover;
+    }
+    .remove-img-btn {
+      width: auto;
+      margin: 0;
+      padding: 2px 6px;
+      background: transparent;
+      color: #ef4444;
+      font-size: 0.9rem;
+    }
+    .remove-img-btn:hover {
+      background: rgba(239, 68, 68, 0.12);
+    }
+
+    .submit-log-btn {
+      flex: 1;
+      min-width: 140px;
+      margin: 0;
+    }
+
+    @keyframes popIn {
+      from { opacity: 0; transform: scale(0.9); }
+      to { opacity: 1; transform: scale(1); }
+    }
 
     /* Centered search bar */
     .search-wrapper { display: flex; justify-content: center; margin: 0 auto 20px auto; }
@@ -147,15 +608,31 @@
     }
     #searchInput:focus { border-color: var(--accent); text-align: left; }
 
-    /* Entry card layout */
+    /* Clickable entry card layout */
     .entry {
       display: flex;
       justify-content: space-between;
       align-items: flex-start;
       gap: 12px;
       border-left: 4px solid var(--accent);
-      padding-left: 12px;
-      margin-bottom: 15px;
+      padding: 10px 12px;
+      margin-bottom: 12px;
+      border-radius: 4px;
+      cursor: pointer;
+      transition: background 0.15s ease, transform 0.15s ease;
+    }
+    .entry:hover {
+      background: rgba(0, 0, 0, 0.03);
+      transform: translateX(2px);
+    }
+    .entry-content { flex: 1; }
+    .entry-thumb {
+      width: 56px;
+      height: 56px;
+      border-radius: 6px;
+      object-fit: cover;
+      margin-top: 8px;
+      border: 1px solid var(--border-color);
     }
     .delete-btn {
       width: auto;
@@ -165,23 +642,407 @@
       font-size: 0.8rem;
     }
     .delete-btn:hover { background: #dc2626; }
+
+    /* Subjects Page Styling */
+    .subject-group {
+      margin-bottom: 18px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--border-color);
+    }
+    .subject-group:last-child {
+      border-bottom: none;
+      margin-bottom: 0;
+      padding-bottom: 0;
+    }
+    .subject-group-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+    }
+    .subject-group-header h4 {
+      margin: 0;
+      color: var(--accent);
+    }
+    .empty-state {
+      font-size: 0.9rem;
+      opacity: 0.75;
+      margin: 6px 0;
+    }
+
+    /* ENERGY LINE PAGE STYLING */
+    .energy-form-grid {
+      display: grid;
+      grid-template-columns: 2fr 1fr auto;
+      gap: 10px;
+      align-items: center;
+    }
+    .energy-form-grid input,
+    .energy-form-grid select,
+    .energy-form-grid button {
+      margin: 0;
+    }
+    .energy-form-grid button {
+      width: auto;
+      padding: 10px 16px;
+    }
+
+    .energy-stage {
+      position: relative;
+      min-height: 360px;
+      padding: 28px 16px 36px 16px;
+      border-radius: 12px;
+      background: rgba(0, 0, 0, 0.025);
+      border: 1px dashed var(--border-color);
+      overflow: hidden;
+    }
+
+    .energy-labels {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.8rem;
+      font-weight: 700;
+      opacity: 0.75;
+      margin-bottom: 14px;
+    }
+
+    /* Line in the middle */
+    .center-energy-line {
+      position: relative;
+      width: 100%;
+      height: 5px;
+      margin: 135px 0;
+      border-radius: 999px;
+      background: linear-gradient(90deg, var(--accent) 0%, #f59e0b 55%, #94a3b8 100%);
+      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.12);
+    }
+    .center-energy-line::before,
+    .center-energy-line::after {
+      content: "";
+      position: absolute;
+      top: 50%;
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      transform: translateY(-50%);
+      background: var(--accent);
+    }
+    .center-energy-line::before { left: -4px; }
+    .center-energy-line::after { right: -4px; background: #94a3b8; }
+
+    .sticky-notes-layer {
+      position: relative;
+      margin-top: -195px;
+      min-height: 230px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 16px;
+      padding: 8px;
+    }
+
+    /* Sticky Note + Hover / Unstick / Drag / Stick Animations */
+    .sticky-note {
+      position: relative;
+      width: 168px;
+      min-height: 126px;
+      padding: 12px;
+      border-radius: 4px 4px 14px 4px;
+      background: var(--sticky-bg);
+      color: var(--sticky-text);
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.14);
+      cursor: grab;
+      user-select: none;
+      touch-action: none;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 8px;
+      transform: translate(var(--drag-x, 0px), var(--drag-y, 0px)) rotate(var(--rest-rot, -1.5deg)) scale(1);
+      transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.22s ease;
+    }
+    .sticky-note:nth-child(even) {
+      --rest-rot: 1.8deg;
+    }
+    .sticky-note:nth-child(3n) {
+      --rest-rot: -0.8deg;
+    }
+
+    /* Hover animation */
+    .sticky-note:hover:not(.is-dragging) {
+      transform: translate(var(--drag-x, 0px), calc(var(--drag-y, 0px) - 8px)) rotate(0deg) scale(1.04);
+      box-shadow: 0 12px 20px rgba(0, 0, 0, 0.2);
+      z-index: 10;
+    }
+
+    /* Unstick & Dragging animation */
+    .sticky-note.is-unsticking,
+    .sticky-note.is-dragging {
+      cursor: grabbing;
+      z-index: 30;
+      transition: none;
+      box-shadow: 0 20px 30px rgba(0, 0, 0, 0.28);
+      transform: translate(var(--drag-x, 0px), calc(var(--drag-y, 0px) - 14px)) rotate(-4deg) scale(1.08);
+    }
+
+    /* Stick back down animation */
+    .sticky-note.is-sticking {
+      animation: stickPress 0.34s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    @keyframes stickPress {
+      0% {
+        transform: translate(var(--drag-x, 0px), calc(var(--drag-y, 0px) - 12px)) rotate(-3deg) scale(1.07);
+        box-shadow: 0 18px 26px rgba(0, 0, 0, 0.24);
+      }
+      55% {
+        transform: translate(var(--drag-x, 0px), calc(var(--drag-y, 0px) + 2px)) rotate(0.6deg) scale(0.98);
+        box-shadow: 0 2px 6px rgba(0, 0, 0, 0.12);
+      }
+      100% {
+        transform: translate(var(--drag-x, 0px), var(--drag-y, 0px)) rotate(var(--rest-rot, -1.5deg)) scale(1);
+        box-shadow: 0 4px 10px rgba(0, 0, 0, 0.14);
+      }
+    }
+
+    .sticky-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 6px;
+    }
+    .duration-pill {
+      font-size: 0.72rem;
+      font-weight: 800;
+      padding: 2px 7px;
+      border-radius: 999px;
+      background: rgba(66, 32, 6, 0.12);
+      color: var(--sticky-text);
+    }
+    .sticky-delete {
+      width: auto;
+      margin: 0;
+      padding: 1px 6px;
+      font-size: 0.85rem;
+      line-height: 1.2;
+      background: transparent;
+      color: rgba(66, 32, 6, 0.65);
+    }
+    .sticky-delete:hover {
+      background: rgba(239, 68, 68, 0.18);
+      color: #b91c1c;
+    }
+    .sticky-task {
+      font-size: 0.9rem;
+      font-weight: 600;
+      line-height: 1.35;
+      word-break: break-word;
+    }
+    .sticky-duration-select {
+      width: 100%;
+      margin: 0;
+      padding: 3px 6px;
+      font-size: 0.72rem;
+      border-radius: 6px;
+      border: 1px solid rgba(66, 32, 6, 0.2);
+      background: rgba(255, 255, 255, 0.65);
+      color: var(--sticky-text);
+      cursor: pointer;
+    }
+
+    @media (max-width: 720px) {
+      .form-row-two,
+      .energy-form-grid {
+        grid-template-columns: 1fr;
+      }
+      .energy-form-grid button {
+        width: 100%;
+      }
+    }
   </style>
 </head>
 <body>
 
-  <!-- Top Bar with Settings Gear Icon -->
-  <div class="top-bar">
-    <button class="settings-icon-btn" onclick="openSettings()" aria-label="Open Settings">
-      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-        <circle cx="12" cy="12" r="3"></circle>
-        <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
-      </svg>
-      <span>Settings</span>
-    </button>
+  <div class="app-layout">
+    <!-- Invisible Left-Edge Hover Trigger Zone -->
+    <div class="sidebar-hover-zone" id="sidebarHoverZone" aria-hidden="true"></div>
+
+    <!-- Hidden-by-default Left Overlay Sidebar -->
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-top">
+        <div class="sidebar-brand">
+          <span>Mistake Logger</span>
+          <button type="button" class="sidebar-close-btn" onclick="closeSidebar(true)" aria-label="Close Sidebar">&times;</button>
+        </div>
+        <button class="nav-item active" id="nav-home" onclick="switchPage('home')">
+          <span>Home</span>
+        </button>
+        <button class="nav-item" id="nav-log" onclick="switchPage('log')">
+          <span>Mistake Log</span>
+          <span class="nav-count" id="totalCountBadge">0</span>
+        </button>
+        <button class="nav-item" id="nav-subjects" onclick="switchPage('subjects')">
+          <span>Subjects</span>
+          <span class="nav-count" id="subjectCountBadge">0</span>
+        </button>
+        <button class="nav-item" id="nav-energy" onclick="switchPage('energy')">
+          <span>Energy Line</span>
+          <span class="nav-count" id="energyCountBadge">0</span>
+        </button>
+      </div>
+
+      <!-- Bottom-Left Account Box -->
+      <div class="sidebar-account" id="sidebarAccount">
+        <div class="account-header">
+          <div class="account-avatar" id="accountAvatar">S</div>
+          <div>
+            <div class="account-name" id="accountDisplayName">Student</div>
+            <div class="account-sub" id="accountSubLabel">Cycles every 5s on Home</div>
+          </div>
+        </div>
+        <div class="account-actions" id="accountActions">
+          <button type="button" onclick="openAccountModal()">Create Account</button>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Floating Top Bar -->
+    <div class="top-bar">
+      <button class="menu-toggle-btn" id="menuToggleBtn" onclick="toggleSidebar()" aria-label="Toggle Sidebar">&#9776; Menu</button>
+
+      <button class="settings-icon-btn" onclick="openSettings()" aria-label="Open Settings">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="12" r="3"></circle>
+          <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+        </svg>
+        <span>Settings</span>
+      </button>
+    </div>
+
+    <!-- FULL-SCREEN LANDING PAGE -->
+    <section id="page-home">
+      <span class="landing-badge">Club Mistake Tracker</span>
+      <h1 class="landing-greeting" id="landingGreeting">HELLO, <span id="landingNameSlot"></span></h1>
+      <p class="landing-subtitle">Turn every slip-up into a clear lesson, group mistakes by subject, and plan your revision energy.</p>
+      <button type="button" class="start-logging-btn" onclick="switchPage('log')">Start Logging</button>
+    </section>
+
+    <!-- INNER WORKSPACE PAGES -->
+    <div class="workspace-container" id="workspaceContainer" style="display: none;">
+      <!-- PAGE 1: MISTAKE LOG -->
+      <section id="page-log">
+        <div class="card">
+          <h2>Club Mistake Log</h2>
+
+          <div class="form-row-two">
+            <select id="category">
+              <option value="Study / Revision">Study / Revision</option>
+              <option value="Project Work">Project Work</option>
+              <option value="Time Management">Time Management</option>
+            </select>
+
+            <input type="text" id="subjectInput" list="subjectSuggestions" placeholder="Tag subject (e.g. Maths, CS)">
+            <datalist id="subjectSuggestions"></datalist>
+          </div>
+
+          <input type="text" id="mistakeInput" placeholder="What went wrong?" required>
+          <textarea id="lessonInput" placeholder="What did you learn / how will you fix it?" rows="3"></textarea>
+
+          <!-- Hidden file input + Bottom-left animated '+' upload button -->
+          <input type="file" id="imageInput" accept="image/*" style="display: none;" onchange="handleImageUpload(event)">
+
+          <div class="form-actions">
+            <button type="button" class="image-upload-btn" id="imageUploadBtn" onclick="triggerImageUpload()" title="Attach an image" aria-label="Attach an image">
+              <span class="plus-icon">+</span>
+            </button>
+
+            <div class="image-preview-chip" id="imagePreviewChip">
+              <img id="imagePreviewThumb" src="" alt="Selected preview">
+              <span id="imageFileName">Image attached</span>
+              <button type="button" class="remove-img-btn" onclick="clearSelectedImage()" title="Remove image">&times;</button>
+            </div>
+
+            <button type="button" class="submit-log-btn" onclick="addLog()">Log Mistake</button>
+          </div>
+        </div>
+
+        <div class="search-wrapper">
+          <input type="search" id="searchInput" placeholder="Search logged mistakes or subjects..." oninput="filterLogs()">
+        </div>
+
+        <div class="card">
+          <h3>Logged Entries</h3>
+          <div id="logList"></div>
+        </div>
+      </section>
+
+      <!-- PAGE 2: SUBJECTS -->
+      <section id="page-subjects" style="display: none;">
+        <div class="card">
+          <h2>Mistakes by Subject</h2>
+          <p class="empty-state">Every mistake tagged with a subject appears grouped here. Click any entry to view it at 75% screen size.</p>
+          <div id="subjectsContainer"></div>
+        </div>
+      </section>
+
+      <!-- PAGE 3: ENERGY LINE -->
+      <section id="page-energy" style="display: none;">
+        <div class="card">
+          <h2>Energy Line</h2>
+          <p class="empty-state">Add a task with how long it takes, then hover or drag sticky notes along the center energy line to unstick and stick them into place.</p>
+
+          <div class="energy-form-grid">
+            <input type="text" id="stickyTaskInput" placeholder="Task or mistake fix to tackle...">
+            <select id="stickyDurationInput">
+              <option value="10 mins">10 mins</option>
+              <option value="20 mins">20 mins</option>
+              <option value="45 mins">45 mins</option>
+              <option value="1 hour">1 hour</option>
+              <option value="3 hours">3 hours</option>
+            </select>
+            <button type="button" onclick="addStickyNote()">Add Note</button>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="energy-labels">
+            <span>⚡ High Energy</span>
+            <span>Low / Wind-Down Energy 🌙</span>
+          </div>
+
+          <div class="energy-stage" id="energyStage">
+            <div class="center-energy-line" aria-hidden="true"></div>
+            <div class="sticky-notes-layer" id="stickyNotesLayer"></div>
+          </div>
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <!-- Simple Account Modal -->
+  <div class="modal-overlay" id="accountModal" onclick="closeOnOutsideClick(event, 'accountModal')">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h3>Account</h3>
+        <button class="close-btn" onclick="closeAccountModal()" aria-label="Close Account Modal">&times;</button>
+      </div>
+
+      <p class="empty-state" style="margin-top: 0;">
+        Pick a name to personalize your greeting. Leave it blank if you want the landing page to cycle through Student, Teacher, and Friend every 5 seconds.
+      </p>
+
+      <label for="accountUsernameInput" style="font-size: 0.85rem; font-weight: 700;">Name / Username</label>
+      <input type="text" id="accountUsernameInput" placeholder="e.g. achadil">
+
+      <div style="display: flex; gap: 8px; margin-top: 10px;">
+        <button type="button" onclick="saveAccount()">Save Account</button>
+      </div>
+    </div>
   </div>
 
   <!-- Settings Modal -->
-  <div class="modal-overlay" id="settingsModal" onclick="closeOnOutsideClick(event)">
+  <div class="modal-overlay" id="settingsModal" onclick="closeOnOutsideClick(event, 'settingsModal')">
     <div class="modal-box">
       <div class="modal-header">
         <h3>Settings</h3>
@@ -191,9 +1052,26 @@
       <div class="setting-row">
         <div>
           <strong>Theme Color</strong>
-          <div style="font-size: 0.85rem; opacity: 0.8;">Switch between Cool Blue & Warm Yellow</div>
+          <div style="font-size: 0.85rem; opacity: 0.8;">Switch between Cool Blue &amp; Warm Yellow</div>
         </div>
         <button id="themeBtn" onclick="toggleTheme()" style="background: #eab308; color: #422006;">Warm Yellow</button>
+      </div>
+
+      <div class="setting-row">
+        <div>
+          <strong>Export Logs</strong>
+          <div style="font-size: 0.85rem; opacity: 0.8;">Download your mistakes as a JSON backup file</div>
+        </div>
+        <button type="button" onclick="exportLogs()">Export</button>
+      </div>
+
+      <div class="setting-row">
+        <div>
+          <strong>Import Logs</strong>
+          <div style="font-size: 0.85rem; opacity: 0.8;">Load mistakes from a JSON backup file</div>
+        </div>
+        <button type="button" class="secondary-btn" onclick="triggerImportLogs()">Import</button>
+        <input type="file" id="importLogsInput" accept=".json,application/json" style="display: none;" onchange="handleImportLogs(event)">
       </div>
 
       <div class="setting-row">
@@ -206,33 +1084,333 @@
     </div>
   </div>
 
-  <div class="card">
-    <h2>Club Mistake Log</h2>
-    <select id="category">
-      <option value="Study / Revision">Study / Revision</option>
-      <option value="Project Work">Project Work</option>
-      <option value="Time Management">Time Management</option>
-    </select>
-    <input type="text" id="mistakeInput" placeholder="What went wrong?" required>
-    <textarea id="lessonInput" placeholder="What did you learn / how will you fix it?" rows="3"></textarea>
-    <button onclick="addLog()">Log Mistake</button>
-  </div>
-
-  <div class="search-wrapper">
-    <input type="search" id="searchInput" placeholder="Search logged mistakes..." oninput="filterLogs()">
-  </div>
-
-  <div class="card">
-    <h3>Logged Entries</h3>
-    <div id="logList"></div>
+  <!-- Single Expanded Entry Modal (75% of screen) -->
+  <div class="modal-overlay" id="entryModal" onclick="closeOnOutsideClick(event, 'entryModal')">
+    <div class="modal-box expanded-entry-card" id="expandedEntryContent"></div>
   </div>
 
   <script>
     let logs = JSON.parse(localStorage.getItem('clubMistakeLogs')) || [];
+    let stickyNotes = JSON.parse(localStorage.getItem('clubEnergyStickyNotes')) || [
+      { id: 1, task: 'Review trig identities', duration: '10 mins', dx: -120, dy: 0 },
+      { id: 2, task: 'Past paper timed section', duration: '3 hours', dx: 110, dy: 0 }
+    ];
+    let account = JSON.parse(localStorage.getItem('clubMistakeAccount')) || null;
+
+    let activeExpandedId = null;
+    let currentPage = 'home';
+    let pendingImageData = null;
+    let pendingImageName = '';
+
+    // Sidebar hover + click state
+    let sidebarPinnedOpen = false;
+    let sidebarHoverTimer = null;
+
+    const cycleWords = ['STUDENT', 'TEACHER', 'FRIEND'];
+    let cycleIndex = 0;
+    let cycleTimer = null;
 
     if (localStorage.getItem('warmTheme') === 'true') {
       document.body.classList.add('warm-theme');
       document.getElementById('themeBtn').textContent = 'Cool Blue';
+    }
+
+    // SIDEBAR HOVER & CLICK CONTROLS
+    const sidebarEl = document.getElementById('sidebar');
+    const hoverZoneEl = document.getElementById('sidebarHoverZone');
+    const menuBtnEl = document.getElementById('menuToggleBtn');
+
+    function openSidebar(pin = false) {
+      clearTimeout(sidebarHoverTimer);
+      if (pin) sidebarPinnedOpen = true;
+      sidebarEl.classList.add('open');
+    }
+
+    function closeSidebar(force = false) {
+      if (force) sidebarPinnedOpen = false;
+      if (sidebarPinnedOpen) return;
+      sidebarEl.classList.remove('open');
+    }
+
+    function toggleSidebar() {
+      if (sidebarEl.classList.contains('open')) {
+        closeSidebar(true);
+      } else {
+        openSidebar(true);
+      }
+    }
+
+    hoverZoneEl.addEventListener('mouseenter', () => openSidebar(false));
+    menuBtnEl.addEventListener('mouseenter', () => openSidebar(false));
+    sidebarEl.addEventListener('mouseenter', () => clearTimeout(sidebarHoverTimer));
+
+    sidebarEl.addEventListener('mouseleave', () => {
+      sidebarHoverTimer = setTimeout(() => closeSidebar(false), 180);
+    });
+    hoverZoneEl.addEventListener('mouseleave', () => {
+      sidebarHoverTimer = setTimeout(() => closeSidebar(false), 180);
+    });
+
+    // Close pinned sidebar when clicking outside it
+    document.addEventListener('click', (event) => {
+      if (!sidebarEl.classList.contains('open')) return;
+      if (
+        !sidebarEl.contains(event.target) &&
+        !menuBtnEl.contains(event.target) &&
+        !document.getElementById('accountModal').contains(event.target)
+      ) {
+        closeSidebar(true);
+      }
+    });
+
+    // LANDING GREETING & 5-SECOND ROLE CYCLE
+    function renderSpinWord(word) {
+      const slot = document.getElementById('landingNameSlot');
+      slot.className = 'role-cycle-word';
+      slot.innerHTML = '';
+
+      [...word].forEach((ch, idx) => {
+        const span = document.createElement('span');
+        span.className = 'spin-letter';
+        span.style.animationDelay = `${idx * 45}ms`;
+        span.textContent = ch === ' ' ? '\u00A0' : ch;
+        slot.appendChild(span);
+      });
+    }
+
+    function updateLandingGreeting() {
+      const customName = (account?.username || '').trim();
+
+      if (cycleTimer) {
+        clearInterval(cycleTimer);
+        cycleTimer = null;
+      }
+
+      if (customName) {
+        renderSpinWord(customName.toUpperCase());
+        return;
+      }
+
+      cycleIndex = 0;
+      renderSpinWord(cycleWords[cycleIndex]);
+
+      cycleTimer = setInterval(() => {
+        cycleIndex = (cycleIndex + 1) % cycleWords.length;
+        renderSpinWord(cycleWords[cycleIndex]);
+      }, 5000);
+    }
+
+    // ACCOUNT
+    function renderAccountUI() {
+      const avatar = document.getElementById('accountAvatar');
+      const nameEl = document.getElementById('accountDisplayName');
+      const subEl = document.getElementById('accountSubLabel');
+      const actionsEl = document.getElementById('accountActions');
+
+      if (!account || !account.username) {
+        avatar.textContent = 'S';
+        nameEl.textContent = 'Student';
+        subEl.textContent = 'Cycles every 5s on Home';
+        actionsEl.innerHTML = `<button type="button" onclick="openAccountModal()">Create Account</button>`;
+        updateLandingGreeting();
+        return;
+      }
+
+      avatar.textContent = account.username.trim().charAt(0).toUpperCase() || 'U';
+      nameEl.textContent = account.username;
+      subEl.textContent = 'Saved on this device';
+      actionsEl.innerHTML = `
+        <button type="button" class="secondary-btn" onclick="openAccountModal()">Edit</button>
+        <button type="button" class="secondary-btn" onclick="signOutAccount()">Sign Out</button>
+      `;
+      updateLandingGreeting();
+    }
+
+    function openAccountModal() {
+      document.getElementById('accountUsernameInput').value = account?.username || '';
+      document.getElementById('accountModal').classList.add('open');
+    }
+
+    function closeAccountModal() {
+      document.getElementById('accountModal').classList.remove('open');
+    }
+
+    function saveAccount() {
+      const username = document.getElementById('accountUsernameInput').value.trim();
+      if (!username) {
+        account = null;
+        localStorage.removeItem('clubMistakeAccount');
+        renderAccountUI();
+        closeAccountModal();
+        return;
+      }
+
+      account = { username };
+      localStorage.setItem('clubMistakeAccount', JSON.stringify(account));
+      renderAccountUI();
+      closeAccountModal();
+    }
+
+    function signOutAccount() {
+      if (!confirm("Sign out of your account name? Your logged mistakes stay saved.")) return;
+      account = null;
+      localStorage.removeItem('clubMistakeAccount');
+      renderAccountUI();
+    }
+
+    // EXPORT & IMPORT LOGS
+    function exportLogs() {
+      const payload = {
+        exportedAt: new Date().toISOString(),
+        account: account?.username || 'Student',
+        logs,
+        stickyNotes
+      };
+      const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const link = document.createElement('a');
+      link.href = url;
+      link.download = 'mistake-logger-backup.json';
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+      URL.revokeObjectURL(url);
+    }
+
+    function triggerImportLogs() {
+      document.getElementById('importLogsInput').click();
+    }
+
+    function handleImportLogs(event) {
+      const file = event.target.files[0];
+      if (!file) return;
+
+      const reader = new FileReader();
+      reader.onload = function(e) {
+        try {
+          const parsed = JSON.parse(e.target.result);
+          const importedLogs = Array.isArray(parsed)
+            ? parsed
+            : Array.isArray(parsed?.logs)
+              ? parsed.logs
+              : null;
+
+          if (!importedLogs) {
+            alert("That JSON file does not contain valid logged mistakes.");
+            event.target.value = '';
+            return;
+          }
+
+          const replaceExisting = confirm(
+            "Click OK to REPLACE your current mistakes with the imported file, or Cancel to MERGE them together."
+          );
+
+          if (replaceExisting) {
+            logs = importedLogs;
+          } else {
+            const byId = new Map();
+            logs.forEach(item => byId.set(item.id, item));
+            importedLogs.forEach(item => byId.set(item.id, item));
+            logs = Array.from(byId.values()).sort((a, b) => (b.id || 0) - (a.id || 0));
+          }
+
+          if (Array.isArray(parsed?.stickyNotes)) {
+            stickyNotes = parsed.stickyNotes;
+            saveStickyNotes();
+            renderStickyNotes();
+          }
+
+          if (!saveLogs()) return;
+          renderLogs();
+          closeSettings();
+          alert(`Imported ${importedLogs.length} mistake entry/entries.`);
+        } catch (err) {
+          alert("Could not read that backup file. Make sure it is a valid .json file.");
+        } finally {
+          event.target.value = '';
+        }
+      };
+      reader.readAsText(file);
+    }
+
+    // Page Navigation
+    function switchPage(page) {
+      currentPage = page;
+      const isHome = page === 'home';
+
+      document.getElementById('page-home').style.display = isHome ? 'flex' : 'none';
+      document.getElementById('workspaceContainer').style.display = isHome ? 'none' : 'block';
+
+      document.getElementById('page-log').style.display = page === 'log' ? '' : 'none';
+      document.getElementById('page-subjects').style.display = page === 'subjects' ? '' : 'none';
+      document.getElementById('page-energy').style.display = page === 'energy' ? '' : 'none';
+
+      document.getElementById('nav-home').classList.toggle('active', page === 'home');
+      document.getElementById('nav-log').classList.toggle('active', page === 'log');
+      document.getElementById('nav-subjects').classList.toggle('active', page === 'subjects');
+      document.getElementById('nav-energy').classList.toggle('active', page === 'energy');
+
+      if (page === 'home') {
+        updateLandingGreeting();
+      } else if (page === 'subjects') {
+        renderSubjectsPage();
+      } else if (page === 'energy') {
+        renderStickyNotes();
+      } else {
+        filterLogs();
+      }
+
+      closeSidebar(true);
+    }
+
+    // Image Upload Helpers
+    function triggerImageUpload() {
+      document.getElementById('imageInput').click();
+    }
+
+    function handleImageUpload(event) {
+      const file = event.target.files[0];
+      if (!file) return;
+
+      if (!file.type.startsWith('image/')) {
+        alert("Please select a valid image file.");
+        event.target.value = '';
+        return;
+      }
+
+      if (file.size > 2 * 1024 * 1024) {
+        alert("Please choose an image under 2 MB so it saves reliably.");
+        event.target.value = '';
+        return;
+      }
+
+      const reader = new FileReader();
+      reader.onload = function(e) {
+        pendingImageData = e.target.result;
+        pendingImageName = file.name;
+
+        const chip = document.getElementById('imagePreviewChip');
+        const thumb = document.getElementById('imagePreviewThumb');
+        const label = document.getElementById('imageFileName');
+        const btn = document.getElementById('imageUploadBtn');
+
+        thumb.src = pendingImageData;
+        label.textContent = pendingImageName.length > 18
+          ? pendingImageName.slice(0, 15) + '...'
+          : pendingImageName;
+        chip.classList.add('visible');
+        btn.classList.add('has-image');
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function clearSelectedImage() {
+      pendingImageData = null;
+      pendingImageName = '';
+      document.getElementById('imageInput').value = '';
+      document.getElementById('imagePreviewThumb').src = '';
+      document.getElementById('imagePreviewChip').classList.remove('visible');
+      document.getElementById('imageUploadBtn').classList.remove('has-image');
     }
 
     // Settings Modal Controls
@@ -244,14 +1422,126 @@
       document.getElementById('settingsModal').classList.remove('open');
     }
 
-    function closeOnOutsideClick(event) {
-      if (event.target.id === 'settingsModal') {
-        closeSettings();
+    // Single Expanded Entry Modal Controls
+    function openEntry(id) {
+      const log = logs.find(item => item.id === id);
+      if (!log) return;
+
+      activeExpandedId = id;
+      const box = document.getElementById('expandedEntryContent');
+      const imageHtml = log.image
+        ? `<img class="expanded-image" src="${log.image}" alt="Mistake attachment">`
+        : '';
+      const subjectBadge = log.subject
+        ? `<span class="subject-tag">Subject: ${escapeHtml(log.subject)}</span>`
+        : '';
+
+      box.innerHTML = `
+        <div>
+          <div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 10px;">
+            <div class="expanded-meta">
+              <span class="expanded-category">[${escapeHtml(log.category)}]</span>
+              ${subjectBadge}
+            </div>
+            <button class="close-btn" onclick="closeEntry()" aria-label="Close Entry">&times;</button>
+          </div>
+          <h2 class="expanded-title">${escapeHtml(log.mistake)}</h2>
+          <p class="expanded-lesson"><strong>Lesson:</strong> ${escapeHtml(log.lesson || 'No lesson noted.')}</p>
+          ${imageHtml}
+        </div>
+        <div class="expanded-footer">
+          <span>Click outside this card to return</span>
+          <button class="delete-btn" onclick="deleteLog(${log.id})">Delete Entry</button>
+        </div>
+      `;
+
+      document.getElementById('entryModal').classList.add('open');
+    }
+
+    function closeEntry() {
+      activeExpandedId = null;
+      document.getElementById('entryModal').classList.remove('open');
+    }
+
+    function closeOnOutsideClick(event, modalId) {
+      if (event.target.id === modalId) {
+        if (modalId === 'settingsModal') closeSettings();
+        if (modalId === 'entryModal') closeEntry();
+        if (modalId === 'accountModal') closeAccountModal();
       }
     }
 
+    document.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape') {
+        closeSettings();
+        closeEntry();
+        closeAccountModal();
+        closeSidebar(true);
+      }
+    });
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
     function saveLogs() {
-      localStorage.setItem('clubMistakeLogs', JSON.stringify(logs));
+      try {
+        localStorage.setItem('clubMistakeLogs', JSON.stringify(logs));
+        return true;
+      } catch (err) {
+        alert("Storage is full! Try deleting a few older entries or using a smaller image.");
+        return false;
+      }
+    }
+
+    function saveStickyNotes() {
+      localStorage.setItem('clubEnergyStickyNotes', JSON.stringify(stickyNotes));
+      document.getElementById('energyCountBadge').textContent = stickyNotes.length;
+    }
+
+    function updateBadgesAndSuggestions() {
+      document.getElementById('totalCountBadge').textContent = logs.length;
+      document.getElementById('energyCountBadge').textContent = stickyNotes.length;
+
+      const subjects = [...new Set(
+        logs.map(l => (l.subject || '').trim()).filter(Boolean)
+      )];
+      document.getElementById('subjectCountBadge').textContent = subjects.length;
+
+      const datalist = document.getElementById('subjectSuggestions');
+      datalist.innerHTML = subjects
+        .map(s => `<option value="${escapeHtml(s)}"></option>`)
+        .join('');
+    }
+
+    function createEntryElement(log) {
+      const entry = document.createElement('div');
+      entry.className = 'entry';
+      entry.onclick = () => openEntry(log.id);
+
+      const thumbHtml = log.image
+        ? `<img class="entry-thumb" src="${log.image}" alt="Attached image">`
+        : '';
+      const subjectHtml = log.subject
+        ? ` <span class="subject-tag">${escapeHtml(log.subject)}</span>`
+        : '';
+
+      entry.innerHTML = `
+        <div class="entry-content">
+          <div>
+            <strong>[${escapeHtml(log.category)}] ${escapeHtml(log.mistake)}</strong>${subjectHtml}
+          </div>
+          <p style="margin: 6px 0 0 0;"><em>Lesson:</em> ${escapeHtml(log.lesson || 'No lesson noted.')}</p>
+          ${thumbHtml}
+        </div>
+        <button class="delete-btn" onclick="event.stopPropagation(); deleteLog(${log.id})">Delete</button>
+      `;
+      return entry;
     }
 
     function renderLogs() {
@@ -259,40 +1549,208 @@
       logList.innerHTML = '';
 
       logs.forEach(log => {
-        const entry = document.createElement('div');
-        entry.className = 'entry';
-        entry.innerHTML = `
-          <div>
-            <strong>[${log.category}] ${log.mistake}</strong>
-            <p style="margin: 6px 0 0 0;"><em>Lesson:</em> ${log.lesson || 'No lesson noted.'}</p>
-          </div>
-          <button class="delete-btn" onclick="deleteLog(${log.id})">Delete</button>
-        `;
-        logList.appendChild(entry);
+        logList.appendChild(createEntryElement(log));
       });
 
+      updateBadgesAndSuggestions();
       filterLogs();
+      if (currentPage === 'subjects') {
+        renderSubjectsPage();
+      }
+    }
+
+    function renderSubjectsPage() {
+      const container = document.getElementById('subjectsContainer');
+      container.innerHTML = '';
+
+      const grouped = {};
+      logs.forEach(log => {
+        const key = (log.subject || '').trim() || 'Untagged';
+        if (!grouped[key]) grouped[key] = [];
+        grouped[key].push(log);
+      });
+
+      const keys = Object.keys(grouped);
+      if (keys.length === 0) {
+        container.innerHTML = '<p class="empty-state">No mistakes logged yet. Add one on the Mistake Log page and tag a subject!</p>';
+        return;
+      }
+
+      keys.forEach(subjectName => {
+        const groupDiv = document.createElement('div');
+        groupDiv.className = 'subject-group';
+
+        const header = document.createElement('div');
+        header.className = 'subject-group-header';
+        header.innerHTML = `<h4>${escapeHtml(subjectName)}</h4><span class="subject-tag">${grouped[subjectName].length}</span>`;
+        groupDiv.appendChild(header);
+
+        grouped[subjectName].forEach(log => {
+          groupDiv.appendChild(createEntryElement(log));
+        });
+
+        container.appendChild(groupDiv);
+      });
+    }
+
+    // ENERGY LINE STICKY NOTES
+    function addStickyNote() {
+      const taskInput = document.getElementById('stickyTaskInput');
+      const durationInput = document.getElementById('stickyDurationInput');
+      const task = taskInput.value.trim();
+
+      if (!task) return alert("Please enter a task first!");
+
+      stickyNotes.push({
+        id: Date.now(),
+        task,
+        duration: durationInput.value,
+        dx: 0,
+        dy: 0
+      });
+
+      saveStickyNotes();
+      renderStickyNotes();
+      taskInput.value = '';
+    }
+
+    function deleteStickyNote(id) {
+      stickyNotes = stickyNotes.filter(note => note.id !== id);
+      saveStickyNotes();
+      renderStickyNotes();
+    }
+
+    function updateStickyDuration(id, newDuration) {
+      const note = stickyNotes.find(item => item.id === id);
+      if (!note) return;
+      note.duration = newDuration;
+      saveStickyNotes();
+      renderStickyNotes();
+    }
+
+    function attachDragAndStick(el, note) {
+      let startX = 0;
+      let startY = 0;
+      let baseDx = note.dx || 0;
+      let baseDy = note.dy || 0;
+
+      el.addEventListener('pointerdown', (e) => {
+        if (e.target.closest('select, button')) return;
+
+        el.setPointerCapture(e.pointerId);
+        startX = e.clientX;
+        startY = e.clientY;
+        baseDx = note.dx || 0;
+        baseDy = note.dy || 0;
+
+        el.classList.remove('is-sticking');
+        el.classList.add('is-unsticking', 'is-dragging');
+      });
+
+      el.addEventListener('pointermove', (e) => {
+        if (!el.classList.contains('is-dragging')) return;
+
+        const nextDx = baseDx + (e.clientX - startX);
+        const nextDy = baseDy + (e.clientY - startY);
+
+        el.style.setProperty('--drag-x', `${nextDx}px`);
+        el.style.setProperty('--drag-y', `${nextDy}px`);
+        note.dx = nextDx;
+        note.dy = nextDy;
+      });
+
+      function finishStick(e) {
+        if (!el.classList.contains('is-dragging')) return;
+
+        el.classList.remove('is-unsticking', 'is-dragging');
+        void el.offsetWidth;
+        el.classList.add('is-sticking');
+
+        saveStickyNotes();
+        if (el.hasPointerCapture(e.pointerId)) {
+          el.releasePointerCapture(e.pointerId);
+        }
+      }
+
+      el.addEventListener('pointerup', finishStick);
+      el.addEventListener('pointercancel', finishStick);
+    }
+
+    function renderStickyNotes() {
+      const layer = document.getElementById('stickyNotesLayer');
+      layer.innerHTML = '';
+
+      if (stickyNotes.length === 0) {
+        layer.innerHTML = '<p class="empty-state">No sticky notes on the energy line yet. Add one above!</p>';
+        return;
+      }
+
+      const durations = ['10 mins', '20 mins', '45 mins', '1 hour', '3 hours'];
+
+      stickyNotes.forEach(note => {
+        const card = document.createElement('div');
+        card.className = 'sticky-note';
+        card.style.setProperty('--drag-x', `${note.dx || 0}px`);
+        card.style.setProperty('--drag-y', `${note.dy || 0}px`);
+
+        const optionsHtml = durations
+          .map(d => `<option value="${d}" ${note.duration === d ? 'selected' : ''}>${d}</option>`)
+          .join('');
+
+        card.innerHTML = `
+          <div>
+            <div class="sticky-top">
+              <span class="duration-pill">${escapeHtml(note.duration)}</span>
+              <button type="button" class="sticky-delete" onclick="deleteStickyNote(${note.id})" title="Remove note">&times;</button>
+            </div>
+            <div class="sticky-task" style="margin-top: 8px;">${escapeHtml(note.task)}</div>
+          </div>
+          <select class="sticky-duration-select" onchange="updateStickyDuration(${note.id}, this.value)">
+            ${optionsHtml}
+          </select>
+        `;
+
+        attachDragAndStick(card, note);
+        layer.appendChild(card);
+      });
     }
 
     function addLog() {
       const category = document.getElementById('category').value;
+      const subject = document.getElementById('subjectInput').value.trim();
       const mistake = document.getElementById('mistakeInput').value.trim();
       const lesson = document.getElementById('lessonInput').value.trim();
 
       if (!mistake) return alert("Please enter a mistake first!");
 
-      logs.unshift({ id: Date.now(), category, mistake, lesson });
-      saveLogs();
-      renderLogs();
+      const newLog = {
+        id: Date.now(),
+        category,
+        subject,
+        mistake,
+        lesson,
+        image: pendingImageData || null
+      };
 
+      logs.unshift(newLog);
+      if (!saveLogs()) {
+        logs.shift();
+        return;
+      }
+
+      renderLogs();
       document.getElementById('mistakeInput').value = '';
       document.getElementById('lessonInput').value = '';
+      clearSelectedImage();
     }
 
     function deleteLog(id) {
       logs = logs.filter(log => log.id !== id);
       saveLogs();
       renderLogs();
+      if (activeExpandedId === id) {
+        closeEntry();
+      }
     }
 
     function clearAllLogs() {
@@ -301,6 +1759,7 @@
         logs = [];
         saveLogs();
         renderLogs();
+        closeEntry();
         closeSettings();
       }
     }
@@ -321,7 +1780,9 @@
       });
     }
 
+    renderAccountUI();
     renderLogs();
+    renderStickyNotes();
   </script>
 
 </body>
