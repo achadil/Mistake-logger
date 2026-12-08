@@ -16,6 +16,9 @@
       --sticky-bg: #fef08a;
       --sticky-text: #422006;
       --landing-grad: linear-gradient(135deg, #1d4ed8 0%, #2563eb 45%, #06b6d4 100%);
+      --mention-bg: rgba(37, 99, 235, 0.16);
+      --mention-border: rgba(37, 99, 235, 0.38);
+      --mention-text: #1d4ed8;
     }
 
     /* Warm Yellow Theme overrides */
@@ -30,6 +33,9 @@
       --sticky-bg: #fde047;
       --sticky-text: #451a03;
       --landing-grad: linear-gradient(135deg, #b45309 0%, #d97706 50%, #facc15 100%);
+      --mention-bg: rgba(234, 179, 8, 0.24);
+      --mention-border: rgba(217, 119, 6, 0.45);
+      --mention-text: #92400e;
     }
 
     * { box-sizing: border-box; }
@@ -194,8 +200,13 @@
     .secondary-btn:hover {
       background: rgba(0, 0, 0, 0.05) !important;
     }
+    .secondary-btn.active-filter {
+      background: var(--accent) !important;
+      color: #ffffff !important;
+      border-color: var(--accent) !important;
+    }
 
-    /* Floating Top Bar (works over full-screen landing AND workspace pages) */
+    /* Floating Top Bar */
     .top-bar {
       position: fixed;
       top: 16px;
@@ -281,7 +292,7 @@
     }
     .landing-greeting {
       margin: 0;
-      font-size: clamp(2.4rem, 7vw, 4.4rem);
+      font-size: clamp(2.2rem, 6.5vw, 4.1rem);
       font-weight: 900;
       letter-spacing: 0.03em;
       line-height: 1.15;
@@ -344,7 +355,7 @@
       transform: scale(0.97);
     }
 
-    /* Inner Workspace Container (Log, Subjects, Energy Line) */
+    /* Inner Workspace Container */
     .workspace-container {
       max-width: 820px;
       margin: 0 auto;
@@ -427,11 +438,9 @@
       font-weight: 700;
       padding: 2px 8px;
       border-radius: 999px;
-      background: rgba(37, 99, 235, 0.12);
-      color: var(--accent);
-    }
-    body.warm-theme .subject-tag {
-      background: rgba(217, 119, 6, 0.16);
+      background: var(--mention-bg);
+      color: var(--mention-text);
+      border: 1px solid var(--mention-border);
     }
     .expanded-title {
       margin: 0 0 16px 0;
@@ -451,6 +460,21 @@
       border-radius: 10px;
       object-fit: contain;
       border: 1px solid var(--border-color);
+    }
+    .expanded-extras {
+      margin-top: 16px;
+      padding: 12px 14px;
+      border-radius: 10px;
+      background: rgba(0, 0, 0, 0.025);
+      border: 1px solid var(--border-color);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      font-size: 0.92rem;
+    }
+    .expanded-extras a {
+      color: var(--accent);
+      word-break: break-all;
     }
     .expanded-footer {
       display: flex;
@@ -591,7 +615,7 @@
       to { opacity: 1; transform: scale(1); }
     }
 
-    /* Centered search bar */
+    /* Centered search bar on Log page */
     .search-wrapper { display: flex; justify-content: center; margin: 0 auto 20px auto; }
     #searchInput {
       width: 100%;
@@ -607,6 +631,335 @@
       outline: none;
     }
     #searchInput:focus { border-color: var(--accent); text-align: left; }
+
+    /* GEMINI-LIKE @ SEARCH & CONVERSATIONAL REVISION ASSISTANT */
+    .at-composer-box {
+      position: relative;
+      border: 1px solid var(--border-color);
+      border-radius: 14px;
+      background: var(--card-bg);
+      padding: 12px 14px;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+    }
+    .at-composer-box:focus-within {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px var(--mention-bg);
+    }
+    .at-tokens-preview {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+      min-height: 26px;
+      margin-bottom: 6px;
+    }
+    .at-pill {
+      display: inline-flex;
+      align-items: center;
+      padding: 3px 9px;
+      border-radius: 7px;
+      background: var(--mention-bg);
+      border: 1px solid var(--mention-border);
+      color: var(--mention-text);
+      font-weight: 700;
+      font-size: 0.85rem;
+    }
+    .at-input-row {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+    }
+    #atSearchInput {
+      flex: 1;
+      margin: 0;
+      padding: 8px 4px;
+      border: none;
+      outline: none;
+      background: transparent;
+      color: var(--text-main);
+      font-size: 0.98rem;
+    }
+    .at-run-btn {
+      width: auto;
+      margin: 0;
+      padding: 9px 16px;
+      border-radius: 999px;
+      font-size: 0.88rem;
+      flex-shrink: 0;
+    }
+    .at-suggestions-popover {
+      display: none;
+      margin-top: 10px;
+      padding: 6px;
+      border-radius: 10px;
+      border: 1px solid var(--border-color);
+      background: var(--card-bg);
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+    }
+    .at-suggestions-popover.open {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .at-option-chip {
+      width: auto;
+      margin: 0;
+      padding: 6px 11px;
+      border-radius: 8px;
+      background: var(--mention-bg);
+      border: 1px solid var(--mention-border);
+      color: var(--mention-text);
+      font-size: 0.84rem;
+      font-weight: 700;
+    }
+    .at-option-chip:hover {
+      background: var(--accent);
+      color: #ffffff;
+      border-color: var(--accent);
+    }
+    .at-quick-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 12px;
+      align-items: center;
+    }
+
+    /* Gemini-Style Chat Thread */
+    .gemini-chat-thread {
+      margin-top: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .chat-thread-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.8rem;
+      opacity: 0.8;
+    }
+    .chat-msg {
+      padding: 13px 16px;
+      border-radius: 14px;
+      line-height: 1.55;
+      font-size: 0.94rem;
+      max-width: 100%;
+    }
+    .chat-msg-user {
+      align-self: flex-end;
+      background: var(--accent);
+      color: #ffffff;
+      border-bottom-right-radius: 4px;
+      max-width: 88%;
+    }
+    .chat-msg-assistant {
+      align-self: stretch;
+      background: var(--mention-bg);
+      border: 1px solid var(--mention-border);
+      color: var(--text-main);
+      border-bottom-left-radius: 4px;
+    }
+    .chat-msg-role {
+      font-size: 0.72rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      opacity: 0.8;
+      margin-bottom: 5px;
+    }
+    .chatbot-bubble {
+      padding: 12px 14px;
+      border-radius: 10px;
+      background: var(--card-bg);
+      border: 1px solid var(--border-color);
+      margin-top: 6px;
+    }
+    .chatbot-ref-box {
+      padding: 10px 12px;
+      border-radius: 8px;
+      background: rgba(37, 99, 235, 0.08);
+      border-left: 4px solid var(--accent);
+      margin-top: 8px;
+      font-size: 0.88rem;
+    }
+    body.warm-theme .chatbot-ref-box {
+      background: rgba(217, 119, 6, 0.12);
+    }
+
+    /* Structured Summary & Revision Guide Card */
+    .at-summary-card {
+      margin-top: 16px;
+      padding: 18px;
+      border-radius: 12px;
+      background: var(--mention-bg);
+      border: 1px solid var(--mention-border);
+      line-height: 1.55;
+      font-size: 0.94rem;
+    }
+    .summary-header-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 12px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--mention-border);
+    }
+    .summary-stats-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+    .summary-stat-pill {
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 999px;
+      background: var(--card-bg);
+      border: 1px solid var(--mention-border);
+      color: var(--text-main);
+    }
+    .summary-section-title {
+      font-size: 0.84rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--mention-text);
+      margin: 14px 0 8px 0;
+    }
+    .summary-takeaways {
+      margin: 0 0 12px 0;
+      padding-left: 18px;
+    }
+    .summary-takeaways li {
+      margin-bottom: 6px;
+    }
+    .at-summary-item {
+      margin-bottom: 10px;
+      padding: 12px;
+      border-radius: 8px;
+      background: var(--card-bg);
+      border: 1px solid var(--border-color);
+    }
+    .at-summary-item:last-child {
+      margin-bottom: 0;
+    }
+    .at-summary-item a {
+      color: var(--accent);
+      word-break: break-all;
+    }
+    .guide-trap-line {
+      font-size: 0.86rem;
+      color: #b91c1c;
+      margin-top: 6px;
+    }
+    body.warm-theme .guide-trap-line {
+      color: #991b1b;
+    }
+    .guide-fix-line {
+      font-size: 0.9rem;
+      margin-top: 6px;
+    }
+
+    /* Interactive Flashcards Grid */
+    .flashcards-toolbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+    .flashcards-controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      align-items: center;
+    }
+    .flashcard-action-btn {
+      width: auto;
+      margin: 0;
+      padding: 6px 12px;
+      font-size: 0.8rem;
+      border-radius: 999px;
+    }
+    .flashcards-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+      gap: 14px;
+    }
+    .flashcard {
+      min-height: 185px;
+      padding: 16px;
+      border-radius: 12px;
+      background: var(--card-bg);
+      border: 1px solid var(--border-color);
+      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.06);
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
+      transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+    .flashcard:hover {
+      transform: translateY(-3px);
+      border-color: var(--accent);
+      box-shadow: 0 8px 18px rgba(0, 0, 0, 0.1);
+    }
+    .flashcard.is-flipped {
+      background: var(--card-bg);
+      border-left: 5px solid var(--accent);
+    }
+    .flashcard.is-mastered {
+      border-color: #16a34a;
+      box-shadow: 0 3px 12px rgba(22, 163, 74, 0.14);
+    }
+    .flashcard-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+    .flashcard-face-label {
+      font-size: 0.72rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--mention-text);
+    }
+    .mastered-toggle-btn {
+      width: auto;
+      margin: 0;
+      padding: 3px 9px;
+      font-size: 0.72rem;
+      border-radius: 999px;
+      background: rgba(100, 116, 139, 0.14);
+      color: var(--text-main);
+    }
+    .mastered-toggle-btn:hover {
+      background: rgba(22, 163, 74, 0.2);
+      color: #15803d;
+    }
+    .flashcard.is-mastered .mastered-toggle-btn {
+      background: #16a34a;
+      color: #ffffff;
+    }
+    .flashcard-body {
+      font-size: 0.92rem;
+      font-weight: 600;
+      line-height: 1.45;
+    }
+    .flashcard.is-flipped .flashcard-body {
+      font-weight: 400;
+    }
+    .flashcard-hint {
+      font-size: 0.74rem;
+      opacity: 0.65;
+    }
 
     /* Clickable entry card layout */
     .entry {
@@ -769,14 +1122,12 @@
       --rest-rot: -0.8deg;
     }
 
-    /* Hover animation */
     .sticky-note:hover:not(.is-dragging) {
       transform: translate(var(--drag-x, 0px), calc(var(--drag-y, 0px) - 8px)) rotate(0deg) scale(1.04);
       box-shadow: 0 12px 20px rgba(0, 0, 0, 0.2);
       z-index: 10;
     }
 
-    /* Unstick & Dragging animation */
     .sticky-note.is-unsticking,
     .sticky-note.is-dragging {
       cursor: grabbing;
@@ -786,7 +1137,6 @@
       transform: translate(var(--drag-x, 0px), calc(var(--drag-y, 0px) - 14px)) rotate(-4deg) scale(1.08);
     }
 
-    /* Stick back down animation */
     .sticky-note.is-sticking {
       animation: stickPress 0.34s cubic-bezier(0.34, 1.56, 0.64, 1);
     }
@@ -890,6 +1240,9 @@
           <span>Energy Line</span>
           <span class="nav-count" id="energyCountBadge">0</span>
         </button>
+        <button class="nav-item" id="nav-atsearch" onclick="switchPage('atsearch')">
+          <span>@ Search &amp; AI</span>
+        </button>
       </div>
 
       <!-- Bottom-Left Account Box -->
@@ -923,7 +1276,7 @@
     <!-- FULL-SCREEN LANDING PAGE -->
     <section id="page-home">
       <span class="landing-badge">Club Mistake Tracker</span>
-      <h1 class="landing-greeting" id="landingGreeting">HELLO, <span id="landingNameSlot"></span></h1>
+      <h1 class="landing-greeting" id="landingGreeting"><span id="landingPrefix">HELLO,</span> <span id="landingNameSlot"></span></h1>
       <p class="landing-subtitle">Turn every slip-up into a clear lesson, group mistakes by subject, and plan your revision energy.</p>
       <button type="button" class="start-logging-btn" onclick="switchPage('log')">Start Logging</button>
     </section>
@@ -1017,6 +1370,32 @@
           </div>
         </div>
       </section>
+
+      <!-- PAGE 4: GEMINI-LIKE REVISION CHATBOT & @ SEARCH -->
+      <section id="page-atsearch" style="display: none;">
+        <div class="card">
+          <h2>Gemini Revision Assistant &amp; @ Search</h2>
+          <p class="empty-state">Ask any revision question in your own words (optionally tag <code>@log</code> or a subject like <code>@9618 computer science</code>, and mention <code>syllabus</code> or <code>textbook</code> for references). You can also ask for <code>summarise</code>, <code>revision guide</code>, or <code>flashcards</code>.</p>
+
+          <div class="at-composer-box">
+            <div class="at-tokens-preview" id="atTokensPreview"></div>
+            <div class="at-input-row">
+              <input type="text" id="atSearchInput" placeholder="Ask anything, e.g. Why do I keep getting stuck on trace tables? Check my syllabus or textbook" oninput="handleAtInput()" onkeydown="handleAtKeydown(event)">
+              <button type="button" class="at-run-btn" onclick="submitChatPrompt()">Ask</button>
+            </div>
+            <div class="at-suggestions-popover" id="atSuggestionsPopover"></div>
+          </div>
+
+          <div class="at-quick-tags" id="atQuickTags"></div>
+          <div id="atChatThread" class="gemini-chat-thread"></div>
+          <div id="atSummaryOutput"></div>
+        </div>
+
+        <div class="card">
+          <h3 id="atResultsHeading">Matching Entries</h3>
+          <div id="atResultsList"></div>
+        </div>
+      </section>
     </div>
   </div>
 
@@ -1029,7 +1408,7 @@
       </div>
 
       <p class="empty-state" style="margin-top: 0;">
-        Pick a name to personalize your greeting. Leave it blank if you want the landing page to cycle through Student, Teacher, and Friend every 5 seconds.
+        Pick a name to personalize your greeting. Leave it blank if you want the landing page to cycle through Student, Teacher, and Friend on your first visit (or show Student on return visits).
       </p>
 
       <label for="accountUsernameInput" style="font-size: 0.85rem; font-weight: 700;">Name / Username</label>
@@ -1090,17 +1469,72 @@
   </div>
 
   <script>
+    // Track visit count so 2nd visit onward says "WELCOME BACK, ..."
+    const visitCount = (parseInt(localStorage.getItem('clubMistakeVisits') || '0', 10) || 0) + 1;
+    localStorage.setItem('clubMistakeVisits', String(visitCount));
+    const isReturningUser = visitCount >= 2;
+
     let logs = JSON.parse(localStorage.getItem('clubMistakeLogs')) || [];
     let stickyNotes = JSON.parse(localStorage.getItem('clubEnergyStickyNotes')) || [
       { id: 1, task: 'Review trig identities', duration: '10 mins', dx: -120, dy: 0 },
       { id: 2, task: 'Past paper timed section', duration: '3 hours', dx: 110, dy: 0 }
     ];
     let account = JSON.parse(localStorage.getItem('clubMistakeAccount')) || null;
+    let masteredFlashcards = new Set(JSON.parse(localStorage.getItem('clubMasteredFlashcards')) || []);
+    let currentFlashcardOrder = [];
+    let hideMasteredFlashcards = false;
+    let chatHistory = JSON.parse(localStorage.getItem('clubRevisionChatHistory')) || [];
 
     let activeExpandedId = null;
     let currentPage = 'home';
     let pendingImageData = null;
     let pendingImageName = '';
+
+    // Cambridge 9618 Syllabus & Coursebook reference map
+    const syllabus9618Map = [
+      {
+        keys: ['binary', 'hex', 'character', 'ascii', 'unicode', 'image', 'sound', 'compression', 'information representation', 'data representation', 'floating', 'user-defined', 'file'],
+        syllabusRef: '9618 Syllabus Sections 1.1–1.3 (AS Information Representation) & 13.1–13.3 (A Level Data Representation)',
+        textbookRef: 'Cambridge International AS & A Level Computer Science Coursebook — Chapter 1 (Information representation), Chapter 13 (Data types and structures) & Chapter 16 (Data representation)',
+        note: 'Check number base conversions, two’s complement overflow, multimedia sampling/resolution calculations, and file organization.'
+      },
+      {
+        keys: ['network', 'internet', 'protocol', 'packet', 'circuit', 'topology', 'cloud', 'communication'],
+        syllabusRef: '9618 Syllabus Sections 2.1 (AS Communication) & 14.1–14.2 (A Level Communication & Internet Technologies)',
+        textbookRef: 'Cambridge 9618 Coursebook — Chapter 2 (Communication and networking technologies) & Chapter 17 (Communication and Internet technologies)',
+        note: 'Distinguish LAN/WAN topologies, packet vs. circuit switching, and layered protocol functions.'
+      },
+      {
+        keys: ['hardware', 'logic', 'gate', 'boolean', 'karnaugh', 'cpu', 'processor', 'assembly', 'bit', 'register', 'fetch', 'virtual machine', 'parallel'],
+        syllabusRef: '9618 Syllabus Sections 3.1–5.2 (AS Hardware, Logic Gates, Processor & System Software) & 15.1–16.2 (A Level)',
+        textbookRef: 'Cambridge 9618 Coursebook — Chapters 3–8 (AS) & Chapters 18–20 (A Level)',
+        note: 'Trace fetch-execute registers, assembly mnemonics, bit masking/shifts, OS tasks, and Boolean identities/K-maps.'
+      },
+      {
+        keys: ['security', 'privacy', 'integrity', 'encryption', 'signature', 'certificate', 'ethics', 'copyright', 'malware', 'phishing', 'pharming', 'check digit', 'verification', 'validation'],
+        syllabusRef: '9618 Syllabus Sections 6.1–7.1 (AS Security, Integrity & Ethics) & 17.1 (A Level Security)',
+        textbookRef: 'Cambridge 9618 Coursebook — Chapters 9–10 (AS) & Chapter 21 (A Level Security)',
+        note: 'Separate validation vs. verification checks, symmetric/asymmetric encryption, digital signatures, and ethical/legal obligations.'
+      },
+      {
+        keys: ['database', 'sql', 'ddl', 'dml', 'normalisation', '3nf', 'primary key', 'foreign key', 'entity', 'relationship'],
+        syllabusRef: '9618 Syllabus Section 8.1–8.3 (Databases — assessed in Paper 1 Theory)',
+        textbookRef: 'Cambridge 9618 Coursebook — Chapter 11 (Databases)',
+        note: 'Remember databases are tested in Paper 1: trace ER diagrams, 1NF → 2NF → 3NF normalisation, and SQL DDL/DML syntax.'
+      },
+      {
+        keys: ['algorithm', 'pseudocode', 'array', 'record', 'adt', 'stack', 'queue', 'linked list', 'recursion', 'paradigm', 'oop', 'object-oriented', 'declarative', 'file processing', 'exception', 'testing', 'trace'],
+        syllabusRef: '9618 Syllabus Sections 9.1–12.3 (AS Problem-solving, Data Structures, Programming & Software Dev) & 19.1–20.2 (A Level)',
+        textbookRef: 'Cambridge 9618 Coursebook — Chapters 12–15 (AS) & Chapters 23–29 (A Level: Algorithms, Recursion, OOP, Low-level & Declarative programming)',
+        note: 'Trace dry-run tables carefully, check base cases & winding/unwinding in recursion, and follow Paper 2/4 pseudocode & OOP conventions.'
+      },
+      {
+        keys: ['ai', 'artificial intelligence', 'machine learning', 'neural', 'graph', 'a*', 'dijkstra'],
+        syllabusRef: '9618 Syllabus Sections 18.1 (Artificial Intelligence) & 19.1 (Algorithms)',
+        textbookRef: 'Cambridge 9618 Coursebook — Chapter 22 (Artificial Intelligence) & Chapter 23 (Algorithms)',
+        note: 'Review search/learning concepts in Chapter 22 alongside A Level algorithmic reasoning.'
+      }
+    ];
 
     // Sidebar hover + click state
     let sidebarPinnedOpen = false;
@@ -1113,6 +1547,14 @@
     if (localStorage.getItem('warmTheme') === 'true') {
       document.body.classList.add('warm-theme');
       document.getElementById('themeBtn').textContent = 'Cool Blue';
+    }
+
+    function saveMasteredFlashcards() {
+      localStorage.setItem('clubMasteredFlashcards', JSON.stringify([...masteredFlashcards]));
+    }
+
+    function saveChatHistory() {
+      localStorage.setItem('clubRevisionChatHistory', JSON.stringify(chatHistory.slice(-16)));
     }
 
     // SIDEBAR HOVER & CLICK CONTROLS
@@ -1151,7 +1593,6 @@
       sidebarHoverTimer = setTimeout(() => closeSidebar(false), 180);
     });
 
-    // Close pinned sidebar when clicking outside it
     document.addEventListener('click', (event) => {
       if (!sidebarEl.classList.contains('open')) return;
       if (
@@ -1180,6 +1621,8 @@
 
     function updateLandingGreeting() {
       const customName = (account?.username || '').trim();
+      const prefixEl = document.getElementById('landingPrefix');
+      prefixEl.textContent = isReturningUser ? 'WELCOME BACK,' : 'HELLO,';
 
       if (cycleTimer) {
         clearInterval(cycleTimer);
@@ -1188,6 +1631,11 @@
 
       if (customName) {
         renderSpinWord(customName.toUpperCase());
+        return;
+      }
+
+      if (isReturningUser) {
+        renderSpinWord('STUDENT');
         return;
       }
 
@@ -1210,7 +1658,7 @@
       if (!account || !account.username) {
         avatar.textContent = 'S';
         nameEl.textContent = 'Student';
-        subEl.textContent = 'Cycles every 5s on Home';
+        subEl.textContent = isReturningUser ? 'Returning Student' : 'Cycles every 5s on Home';
         actionsEl.innerHTML = `<button type="button" onclick="openAccountModal()">Create Account</button>`;
         updateLandingGreeting();
         return;
@@ -1344,11 +1792,13 @@
       document.getElementById('page-log').style.display = page === 'log' ? '' : 'none';
       document.getElementById('page-subjects').style.display = page === 'subjects' ? '' : 'none';
       document.getElementById('page-energy').style.display = page === 'energy' ? '' : 'none';
+      document.getElementById('page-atsearch').style.display = page === 'atsearch' ? '' : 'none';
 
       document.getElementById('nav-home').classList.toggle('active', page === 'home');
       document.getElementById('nav-log').classList.toggle('active', page === 'log');
       document.getElementById('nav-subjects').classList.toggle('active', page === 'subjects');
       document.getElementById('nav-energy').classList.toggle('active', page === 'energy');
+      document.getElementById('nav-atsearch').classList.toggle('active', page === 'atsearch');
 
       if (page === 'home') {
         updateLandingGreeting();
@@ -1356,6 +1806,11 @@
         renderSubjectsPage();
       } else if (page === 'energy') {
         renderStickyNotes();
+      } else if (page === 'atsearch') {
+        renderAtQuickTags();
+        updateAtTokensPreview();
+        renderChatThread();
+        syncMatchingEntriesOnly();
       } else {
         filterLogs();
       }
@@ -1422,7 +1877,7 @@
       document.getElementById('settingsModal').classList.remove('open');
     }
 
-    // Single Expanded Entry Modal Controls
+    // Single Expanded Entry Modal Controls (75% of screen)
     function openEntry(id) {
       const log = logs.find(item => item.id === id);
       if (!log) return;
@@ -1433,7 +1888,22 @@
         ? `<img class="expanded-image" src="${log.image}" alt="Mistake attachment">`
         : '';
       const subjectBadge = log.subject
-        ? `<span class="subject-tag">Subject: ${escapeHtml(log.subject)}</span>`
+        ? `<span class="subject-tag">@${escapeHtml(log.subject)}</span>`
+        : '';
+
+      const linksList = Array.isArray(log.links) ? log.links.filter(Boolean) : [];
+      const extrasItems = [];
+      if (log.video) {
+        extrasItems.push(`<div><strong>Video:</strong> <a href="${escapeHtml(log.video)}" target="_blank" rel="noopener noreferrer">${escapeHtml(log.video)}</a></div>`);
+      }
+      if (linksList.length > 0) {
+        const anchorHtml = linksList
+          .map(url => `<a href="${escapeHtml(url)}" target="_blank" rel="noopener noreferrer">${escapeHtml(url)}</a>`)
+          .join(' · ');
+        extrasItems.push(`<div><strong>Links:</strong> ${anchorHtml}</div>`);
+      }
+      const extrasHtml = extrasItems.length > 0
+        ? `<div class="expanded-extras">${extrasItems.join('')}</div>`
         : '';
 
       box.innerHTML = `
@@ -1448,6 +1918,7 @@
           <h2 class="expanded-title">${escapeHtml(log.mistake)}</h2>
           <p class="expanded-lesson"><strong>Lesson:</strong> ${escapeHtml(log.lesson || 'No lesson noted.')}</p>
           ${imageHtml}
+          ${extrasHtml}
         </div>
         <div class="expanded-footer">
           <span>Click outside this card to return</span>
@@ -1504,19 +1975,28 @@
       document.getElementById('energyCountBadge').textContent = stickyNotes.length;
     }
 
+    function getDistinctSubjects() {
+      return [...new Set(
+        logs.map(l => (l.subject || '').trim()).filter(Boolean)
+      )];
+    }
+
     function updateBadgesAndSuggestions() {
       document.getElementById('totalCountBadge').textContent = logs.length;
       document.getElementById('energyCountBadge').textContent = stickyNotes.length;
 
-      const subjects = [...new Set(
-        logs.map(l => (l.subject || '').trim()).filter(Boolean)
-      )];
+      const subjects = getDistinctSubjects();
       document.getElementById('subjectCountBadge').textContent = subjects.length;
 
       const datalist = document.getElementById('subjectSuggestions');
       datalist.innerHTML = subjects
         .map(s => `<option value="${escapeHtml(s)}"></option>`)
         .join('');
+
+      if (currentPage === 'atsearch') {
+        renderAtQuickTags();
+        updateAtTokensPreview();
+      }
     }
 
     function createEntryElement(log) {
@@ -1528,7 +2008,15 @@
         ? `<img class="entry-thumb" src="${log.image}" alt="Attached image">`
         : '';
       const subjectHtml = log.subject
-        ? ` <span class="subject-tag">${escapeHtml(log.subject)}</span>`
+        ? ` <span class="subject-tag">@${escapeHtml(log.subject)}</span>`
+        : '';
+
+      const mediaNotes = [];
+      if (log.image) mediaNotes.push('Photo');
+      if (log.video) mediaNotes.push('Video');
+      if (Array.isArray(log.links) && log.links.length > 0) mediaNotes.push(`${log.links.length} link(s)`);
+      const mediaMetaHtml = mediaNotes.length > 0
+        ? `<div style="font-size: 0.78rem; opacity: 0.75; margin-top: 6px;">Includes: ${mediaNotes.join(' · ')}</div>`
         : '';
 
       entry.innerHTML = `
@@ -1537,6 +2025,7 @@
             <strong>[${escapeHtml(log.category)}] ${escapeHtml(log.mistake)}</strong>${subjectHtml}
           </div>
           <p style="margin: 6px 0 0 0;"><em>Lesson:</em> ${escapeHtml(log.lesson || 'No lesson noted.')}</p>
+          ${mediaMetaHtml}
           ${thumbHtml}
         </div>
         <button class="delete-btn" onclick="event.stopPropagation(); deleteLog(${log.id})">Delete</button>
@@ -1556,6 +2045,8 @@
       filterLogs();
       if (currentPage === 'subjects') {
         renderSubjectsPage();
+      } else if (currentPage === 'atsearch') {
+        syncMatchingEntriesOnly();
       }
     }
 
@@ -1591,6 +2082,628 @@
 
         container.appendChild(groupDiv);
       });
+    }
+
+    // GEMINI-LIKE REVISION CHATBOT & @ SEARCH
+    function getAvailableAtMentions() {
+      const subjects = getDistinctSubjects().map(sub => ({
+        mention: `@${sub}`,
+        label: `@${sub}`,
+        type: 'subject',
+        subject: sub
+      }));
+      return [
+        { mention: '@log', label: '@log (Mistake Logs)', type: 'log', subject: null },
+        ...subjects
+      ];
+    }
+
+    function extractCompletedMentions(text) {
+      const mentions = getAvailableAtMentions();
+      const lower = text.toLowerCase();
+      const found = [];
+
+      mentions.forEach(item => {
+        const target = item.mention.toLowerCase();
+        const regex = new RegExp(
+          target.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '(?=\\s|@|$)',
+          'gi'
+        );
+        if (regex.test(lower)) {
+          found.push(item);
+        }
+      });
+
+      return found;
+    }
+
+    function updateAtTokensPreview() {
+      const inputVal = document.getElementById('atSearchInput').value;
+      const preview = document.getElementById('atTokensPreview');
+      const completed = extractCompletedMentions(inputVal);
+
+      if (completed.length === 0) {
+        preview.innerHTML = `<span class="empty-state" style="margin: 0; font-size: 0.78rem;">Optional @ tags appear here as pills</span>`;
+        return;
+      }
+
+      preview.innerHTML = completed
+        .map(m => `<span class="at-pill">${escapeHtml(m.mention)}</span>`)
+        .join('');
+    }
+
+    function renderAtQuickTags() {
+      const container = document.getElementById('atQuickTags');
+      const items = getAvailableAtMentions();
+      container.innerHTML = `
+        <span style="font-size: 0.78rem; font-weight: 700; opacity: 0.75;">Quick inserts:</span>
+        ${items.map(it => `
+          <button type="button" class="at-option-chip" onclick="insertAtMention('${escapeHtml(it.mention)}')">${escapeHtml(it.mention)}</button>
+        `).join('')}
+        <button type="button" class="at-option-chip" onclick="insertAtWord('summarise')">summarise</button>
+        <button type="button" class="at-option-chip" onclick="insertAtWord('revision guide')">revision guide</button>
+        <button type="button" class="at-option-chip" onclick="insertAtWord('flashcards')">flashcards</button>
+        <button type="button" class="at-option-chip" onclick="insertAtWord('syllabus')">syllabus</button>
+        <button type="button" class="at-option-chip" onclick="insertAtWord('textbook')">textbook</button>
+      `;
+    }
+
+    function insertAtWord(word) {
+      const input = document.getElementById('atSearchInput');
+      const val = input.value;
+      const sep = val && !val.endsWith(' ') ? ' ' : '';
+      input.value = val + sep + word + ' ';
+      input.focus();
+      updateAtTokensPreview();
+      syncMatchingEntriesOnly();
+    }
+
+    function handleAtInput() {
+      const input = document.getElementById('atSearchInput');
+      const popover = document.getElementById('atSuggestionsPopover');
+      const val = input.value;
+
+      updateAtTokensPreview();
+      syncMatchingEntriesOnly();
+
+      const atMatch = val.match(/@([^@]*)$/);
+      if (!atMatch) {
+        popover.classList.remove('open');
+        return;
+      }
+
+      const query = atMatch[1].trim().toLowerCase();
+      const candidates = getAvailableAtMentions().filter(item =>
+        item.mention.toLowerCase().includes('@' + query)
+      );
+
+      if (candidates.length === 0) {
+        popover.classList.remove('open');
+        return;
+      }
+
+      popover.innerHTML = candidates
+        .map(c => `<button type="button" class="at-option-chip" onclick="insertAtMention('${escapeHtml(c.mention)}')">${escapeHtml(c.label)}</button>`)
+        .join('');
+      popover.classList.add('open');
+    }
+
+    function insertAtMention(mentionText) {
+      const input = document.getElementById('atSearchInput');
+      const popover = document.getElementById('atSuggestionsPopover');
+      const val = input.value;
+
+      if (/@[^@]*$/.test(val)) {
+        input.value = val.replace(/@[^@]*$/, mentionText + ' ');
+      } else {
+        const sep = val && !val.endsWith(' ') ? ' ' : '';
+        input.value = val + sep + mentionText + ' ';
+      }
+
+      popover.classList.remove('open');
+      input.focus();
+      updateAtTokensPreview();
+      syncMatchingEntriesOnly();
+    }
+
+    function handleAtKeydown(event) {
+      if (event.key === 'Enter') {
+        event.preventDefault();
+        document.getElementById('atSuggestionsPopover').classList.remove('open');
+        submitChatPrompt();
+      }
+    }
+
+    function findSyllabusAndTextbookMatches(combinedText) {
+      const lower = combinedText.toLowerCase();
+      const hits = syllabus9618Map.filter(entry =>
+        entry.keys.some(k => lower.includes(k))
+      );
+      if (hits.length > 0) return hits;
+
+      return [{
+        syllabusRef: 'Cambridge International AS & A Level Computer Science (9618) — AS Papers 1–2 (Topics 1–12) & A Level Papers 3–4 (Topics 13–20)',
+        textbookRef: 'Cambridge International AS & A Level Computer Science Coursebook (2nd ed.) — Parts 1–4',
+        note: 'Connect each logged mistake to its Paper 1/2/3/4 topic and check mark-scheme terminology and dry-run logic.'
+      }];
+    }
+
+    function scoreLogRelevance(log, tokens, recentTopicText) {
+      const hay = `${log.category || ''} ${log.subject || ''} ${log.mistake || ''} ${log.lesson || ''}`.toLowerCase();
+      let score = 0;
+      tokens.forEach(tok => {
+        if (tok.length >= 2 && hay.includes(tok)) score += 3;
+      });
+      if (recentTopicText) {
+        const prevTokens = recentTopicText.toLowerCase().split(/[^a-z0-9]+/).filter(t => t.length >= 3);
+        prevTokens.forEach(pt => {
+          if (hay.includes(pt)) score += 1;
+        });
+      }
+      return score;
+    }
+
+    function generateFreeformRevisionAnswer(rawPrompt, subjectScopedLogs, allLogs) {
+      const mentionsSyllabus = /\bsyllabus\b/i.test(rawPrompt);
+      const mentionsTextbook = /\b(textbook|coursebook)\b/i.test(rawPrompt);
+      const wantsRef = mentionsSyllabus || mentionsTextbook;
+
+      const lastUserTurn = [...chatHistory].reverse().find(m => m.role === 'user')?.text || '';
+      const stopWords = new Set(['what', 'why', 'how', 'when', 'where', 'which', 'who', 'does', 'do', 'did', 'is', 'are', 'was', 'were', 'can', 'could', 'should', 'would', 'my', 'me', 'i', 'the', 'a', 'an', 'to', 'for', 'of', 'in', 'on', 'with', 'about', 'explain', 'help', 'quiz', 'test', 'check', 'log', 'syllabus', 'textbook', 'coursebook']);
+      const tokens = rawPrompt
+        .toLowerCase()
+        .replace(/@[a-z0-9_-]+/gi, ' ')
+        .split(/[^a-z0-9]+/)
+        .filter(w => w.length > 1 && !stopWords.has(w));
+
+      const pool = subjectScopedLogs.length > 0 ? subjectScopedLogs : allLogs;
+      const ranked = [...pool]
+        .map(item => ({ item, score: scoreLogRelevance(item, tokens, lastUserTurn) }))
+        .sort((a, b) => b.score - a.score);
+
+      const relevantItems = ranked.some(r => r.score > 0)
+        ? ranked.filter(r => r.score > 0).slice(0, 4).map(r => r.item)
+        : pool.slice(0, 3);
+
+      const asksQuizOrTest = /\b(quiz|test|question|ask me|practice|drill)\b/i.test(rawPrompt);
+      const asksWhyOrHow = /\b(why|how|explain|understand|difference|compare|fix|solve|mistake|stuck|wrong)\b/i.test(rawPrompt);
+
+      let headline = 'Here is what your logged mistakes suggest for your revision question:';
+      if (asksQuizOrTest) {
+        headline = 'Practice check based on your logged mistakes (try answering before checking your lesson):';
+      } else if (asksWhyOrHow) {
+        headline = 'Breaking this down using your logged mistakes and lessons:';
+      }
+
+      let bodyHtml = '';
+      if (relevantItems.length === 0) {
+        bodyHtml = `<div class="chatbot-bubble">You haven’t logged any mistakes in this view yet. Log a mistake on the <strong>Mistake Log</strong> page and ask me any question about it!</div>`;
+      } else if (asksQuizOrTest) {
+        const qList = relevantItems.map((m, i) =>
+          `<li><strong>Q${i + 1}:</strong> When tackling <em>“${escapeHtml(m.mistake)}”</em>, what is the key rule or check you need to apply? <span style="opacity:0.78;">(Hint from your log: ${escapeHtml(extractActionRule(m.lesson))})</span></li>`
+        ).join('');
+        bodyHtml = `<div class="chatbot-bubble"><div>${escapeHtml(headline)}</div><ul class="summary-takeaways" style="margin-top:8px;margin-bottom:0;">${qList}</ul></div>`;
+      } else {
+        const insightList = relevantItems.map(m => {
+          const rule = extractActionRule(m.lesson);
+          const fullLesson = m.lesson || 'No lesson recorded yet—add what went wrong and how to avoid it next time.';
+          return `<li><strong>${escapeHtml(m.mistake)}</strong>${m.subject ? ` <span class="subject-tag">@${escapeHtml(m.subject)}</span>` : ''}: ${escapeHtml(fullLesson)} <em>Key takeaway:</em> ${escapeHtml(rule)}</li>`;
+        }).join('');
+        bodyHtml = `<div class="chatbot-bubble"><div>${escapeHtml(headline)}</div><ul class="summary-takeaways" style="margin-top:8px;margin-bottom:0;">${insightList}</ul></div>`;
+      }
+
+      let refHtml = '';
+      if (wantsRef) {
+        const contextText = `${rawPrompt} ${relevantItems.map(l => `${l.subject || ''} ${l.mistake || ''} ${l.lesson || ''}`).join(' ')}`;
+        const refMatches = findSyllabusAndTextbookMatches(contextText);
+        refHtml = refMatches.map(ref => {
+          const lines = [];
+          if (mentionsSyllabus || !mentionsTextbook) {
+            lines.push(`<div><strong>Syllabus (9618):</strong> ${escapeHtml(ref.syllabusRef)}</div>`);
+          }
+          if (mentionsTextbook || !mentionsSyllabus) {
+            lines.push(`<div><strong>Textbook:</strong> ${escapeHtml(ref.textbookRef)}</div>`);
+          }
+          lines.push(`<div style="margin-top:4px;opacity:0.9;"><strong>Study Tip:</strong> ${escapeHtml(ref.note)}</div>`);
+          return `<div class="chatbot-ref-box">${lines.join('')}</div>`;
+        }).join('');
+      }
+
+      return `${bodyHtml}${refHtml}`;
+    }
+
+    function renderChatThread() {
+      const threadEl = document.getElementById('atChatThread');
+      if (!threadEl) return;
+
+      if (chatHistory.length === 0) {
+        threadEl.innerHTML = '';
+        return;
+      }
+
+      const bubblesHtml = chatHistory.map(turn => {
+        if (turn.role === 'user') {
+          return `
+            <div class="chat-msg chat-msg-user">
+              <div class="chat-msg-role">You</div>
+              <div>${escapeHtml(turn.text)}</div>
+            </div>
+          `;
+        }
+        return `
+          <div class="chat-msg chat-msg-assistant">
+            <div class="chat-msg-role">Gemini Revision Assistant</div>
+            ${turn.html}
+          </div>
+        `;
+      }).join('');
+
+      threadEl.innerHTML = `
+        <div class="chat-thread-bar">
+          <span>Conversation (${Math.ceil(chatHistory.length / 2)} turn(s))</span>
+          <button type="button" class="flashcard-action-btn secondary-btn" onclick="clearChatThread()">Clear Chat</button>
+        </div>
+        ${bubblesHtml}
+      `;
+    }
+
+    function clearChatThread() {
+      chatHistory = [];
+      saveChatHistory();
+      renderChatThread();
+    }
+
+    function submitChatPrompt() {
+      const inputEl = document.getElementById('atSearchInput');
+      const raw = inputEl.value.trim();
+      const completed = extractCompletedMentions(raw);
+      const selectedSubjects = completed
+        .filter(m => m.type === 'subject')
+        .map(m => m.subject.toLowerCase());
+
+      const subjectScopedLogs = logs.filter(log => {
+        const subj = (log.subject || '').trim().toLowerCase();
+        return selectedSubjects.length === 0 || selectedSubjects.includes(subj);
+      });
+
+      const wantsFlashcards = /\b(flashcards?|flash\s*cards?)\b/i.test(raw);
+      const wantsRevisionGuide = /\b(revision\s*guide|study\s*guide|guide)\b/i.test(raw);
+      const wantsSummary = /\b(summari[sz]e|summary)\b/i.test(raw);
+
+      const subjectLabel = selectedSubjects.length > 0
+        ? selectedSubjects.map(s => `@${s}`).join(', ')
+        : 'all logged mistakes';
+
+      const promptToAnswer = raw || 'Help me review my logged mistakes';
+      const replyHtml = generateFreeformRevisionAnswer(promptToAnswer, subjectScopedLogs, logs);
+
+      chatHistory.push({ role: 'user', text: promptToAnswer });
+      chatHistory.push({ role: 'assistant', html: replyHtml });
+      saveChatHistory();
+      renderChatThread();
+
+      const summaryOut = document.getElementById('atSummaryOutput');
+      if (wantsFlashcards) {
+        if (subjectScopedLogs.length === 0) {
+          summaryOut.innerHTML = `<div class="at-summary-card"><strong>No matching entries</strong> found for ${escapeHtml(subjectLabel)}.</div>`;
+        } else {
+          renderFlashcardsDeck(subjectScopedLogs, subjectLabel);
+        }
+      } else if (wantsRevisionGuide) {
+        if (subjectScopedLogs.length === 0) {
+          summaryOut.innerHTML = `<div class="at-summary-card"><strong>No matching entries</strong> found for ${escapeHtml(subjectLabel)}.</div>`;
+        } else {
+          summaryOut.innerHTML = buildRevisionGuideHtml(subjectScopedLogs, subjectLabel);
+        }
+      } else if (wantsSummary) {
+        if (subjectScopedLogs.length === 0) {
+          summaryOut.innerHTML = `<div class="at-summary-card"><strong>No matching entries</strong> found for ${escapeHtml(subjectLabel)}.</div>`;
+        } else {
+          summaryOut.innerHTML = buildSummaryHtml(subjectScopedLogs, subjectLabel);
+        }
+      } else {
+        summaryOut.innerHTML = '';
+      }
+
+      syncMatchingEntriesOnly();
+      inputEl.value = '';
+      updateAtTokensPreview();
+    }
+
+    function syncMatchingEntriesOnly() {
+      const raw = document.getElementById('atSearchInput').value.trim();
+      const completed = extractCompletedMentions(raw);
+      const selectedSubjects = completed
+        .filter(m => m.type === 'subject')
+        .map(m => m.subject.toLowerCase());
+      const hasAtLog = completed.some(m => m.type === 'log');
+
+      let freeText = raw
+        .replace(/\b(revision\s*guide|study\s*guide|flashcards?|flash\s*cards?|summari[sz]e|summary|guide|syllabus|textbook|coursebook)\b/gi, ' ');
+      completed.forEach(m => {
+        const re = new RegExp(m.mention.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '(?=\\s|@|$)', 'gi');
+        freeText = freeText.replace(re, ' ');
+      });
+      freeText = freeText.replace(/@/g, ' ').replace(/\s+/g, ' ').trim().toLowerCase();
+
+      const matches = logs.filter(log => {
+        const subj = (log.subject || '').trim().toLowerCase();
+        const matchesSubject = selectedSubjects.length === 0 || selectedSubjects.includes(subj);
+        const haystack = `${log.category || ''} ${log.subject || ''} ${log.mistake || ''} ${log.lesson || ''}`.toLowerCase();
+        const matchesText = !freeText || haystack.includes(freeText);
+        return matchesSubject && matchesText;
+      });
+
+      const heading = document.getElementById('atResultsHeading');
+      const listEl = document.getElementById('atResultsList');
+      const subjectLabel = selectedSubjects.length > 0
+        ? selectedSubjects.map(s => `@${s}`).join(', ')
+        : (hasAtLog ? '@log (all logs)' : 'all entries');
+
+      heading.textContent = `Matching Entries (${matches.length}) — ${subjectLabel}`;
+      listEl.innerHTML = '';
+      if (matches.length === 0) {
+        listEl.innerHTML = '<p class="empty-state">No entries match your @ query.</p>';
+        return;
+      }
+
+      matches.forEach(log => {
+        listEl.appendChild(createEntryElement(log));
+      });
+    }
+
+    function extractActionRule(lessonText) {
+      const text = (lessonText || '').trim();
+      if (!text) return 'Review this mistake before the next timed practice.';
+      const sentences = text.split(/(?<=[.!?])\s+/).filter(Boolean);
+      const ruleSentence = sentences.find(s => /\b(always|never|check|remember|separate|contrast|trace|note)\b/i.test(s));
+      return ruleSentence || sentences[0];
+    }
+
+    function extractTrapSentence(lessonText) {
+      const text = (lessonText || '').trim();
+      if (!text) return 'Misreading exam wording or rushing step-by-step logic.';
+      const sentences = text.split(/(?<=[.!?])\s+/).filter(Boolean);
+      return sentences[0];
+    }
+
+    // Returns mastery guidance WITHOUT repeating the Common Trap sentence
+    function extractMasteryText(lessonText, trapSentence) {
+      const text = (lessonText || '').trim();
+      if (!text) return 'Practice this topic actively and double-check every step.';
+      const sentences = text.split(/(?<=[.!?])\s+/).filter(Boolean);
+      if (sentences.length > 1) {
+        const remaining = sentences.filter(s => s.trim() !== trapSentence.trim());
+        if (remaining.length > 0) return remaining.join(' ');
+      }
+      return 'Apply the rule carefully on practice questions without rushing.';
+    }
+
+    function buildSummaryHtml(matches, subjectLabel) {
+      const categoryCounts = {};
+      let photoCount = 0;
+      let videoCount = 0;
+      let linkCount = 0;
+
+      matches.forEach(m => {
+        const cat = m.category || 'Uncategorised';
+        categoryCounts[cat] = (categoryCounts[cat] || 0) + 1;
+        if (m.image) photoCount += 1;
+        if (m.video) videoCount += 1;
+        if (Array.isArray(m.links)) linkCount += m.links.filter(Boolean).length;
+      });
+
+      const catStatsHtml = Object.entries(categoryCounts)
+        .map(([cat, count]) => `<span class="summary-stat-pill">${escapeHtml(cat)}: ${count}</span>`)
+        .join('');
+
+      const mediaStatsHtml = [
+        photoCount ? `<span class="summary-stat-pill">${photoCount} photo(s)</span>` : '',
+        videoCount ? `<span class="summary-stat-pill">${videoCount} video(s)</span>` : '',
+        linkCount ? `<span class="summary-stat-pill">${linkCount} link(s)</span>` : ''
+      ].filter(Boolean).join('');
+
+      const actionRulesHtml = matches
+        .map(m => `<li><strong>${escapeHtml(m.mistake)}:</strong> ${escapeHtml(extractActionRule(m.lesson))}</li>`)
+        .join('');
+
+      const topicBreakdownHtml = matches.map(m => {
+        const linksText = Array.isArray(m.links) && m.links.length > 0
+          ? ` · Links: ${m.links.map(u => `<a href="${escapeHtml(u)}" target="_blank" rel="noopener noreferrer">${escapeHtml(u)}</a>`).join(', ')}`
+          : '';
+        const videoText = m.video
+          ? ` · Video: <a href="${escapeHtml(m.video)}" target="_blank" rel="noopener noreferrer">${escapeHtml(m.video)}</a>`
+          : '';
+        const photoText = m.image ? 'Photo attached' : 'Text note';
+
+        return `
+          <div class="at-summary-item">
+            <div><strong>[${escapeHtml(m.category)}] ${escapeHtml(m.mistake)}</strong></div>
+            <div style="margin-top: 4px;"><em>Lesson:</em> ${escapeHtml(m.lesson || 'No lesson noted.')}</div>
+            <div style="font-size: 0.8rem; opacity: 0.85; margin-top: 6px;">${photoText}${videoText}${linksText}</div>
+          </div>
+        `;
+      }).join('');
+
+      return `
+        <div class="at-summary-card">
+          <div class="summary-header-row">
+            <strong>Summary — ${escapeHtml(subjectLabel)}</strong>
+            <span class="at-pill">${matches.length} logged mistake(s)</span>
+          </div>
+          <div class="summary-stats-bar">${catStatsHtml}${mediaStatsHtml}</div>
+          <div class="summary-section-title">Key Revision Rules to Remember</div>
+          <ul class="summary-takeaways">${actionRulesHtml}</ul>
+          <div class="summary-section-title">Logged Topics &amp; Study Resources</div>
+          ${topicBreakdownHtml}
+        </div>
+      `;
+    }
+
+    function buildRevisionGuideHtml(matches, subjectLabel) {
+      const checklistHtml = matches
+        .map(m => `<li>Can I explain <strong>${escapeHtml(m.mistake)}</strong> and apply: <em>${escapeHtml(extractActionRule(m.lesson))}</em></li>`)
+        .join('');
+
+      const sectionsHtml = matches.map((m, idx) => {
+        const trapSentence = extractTrapSentence(m.lesson);
+        const masteryText = extractMasteryText(m.lesson, trapSentence);
+
+        const linksHtml = Array.isArray(m.links) && m.links.length > 0
+          ? `<div style="font-size: 0.82rem; margin-top: 6px;"><strong>Reference Links:</strong> ${m.links.map(u => `<a href="${escapeHtml(u)}" target="_blank" rel="noopener noreferrer">${escapeHtml(u)}</a>`).join(' · ')}</div>`
+          : '';
+        const videoHtml = m.video
+          ? `<div style="font-size: 0.82rem; margin-top: 4px;"><strong>Video Walkthrough:</strong> <a href="${escapeHtml(m.video)}" target="_blank" rel="noopener noreferrer">${escapeHtml(m.video)}</a></div>`
+          : '';
+
+        return `
+          <div class="at-summary-item">
+            <div><strong>${idx + 1}. ${escapeHtml(m.mistake)}</strong> <span class="subject-tag">${escapeHtml(m.category)}</span></div>
+            <div class="guide-trap-line"><strong>Common Trap:</strong> ${escapeHtml(trapSentence)}</div>
+            <div class="guide-fix-line"><strong>How to Master It:</strong> ${escapeHtml(masteryText)}</div>
+            ${videoHtml}
+            ${linksHtml}
+          </div>
+        `;
+      }).join('');
+
+      return `
+        <div class="at-summary-card">
+          <div class="summary-header-row">
+            <strong>Revision Guide — ${escapeHtml(subjectLabel)}</strong>
+            <span class="at-pill">${matches.length} topic(s)</span>
+          </div>
+
+          <div class="summary-section-title">Self-Test Checklist Before Exams</div>
+          <ul class="summary-takeaways">${checklistHtml}</ul>
+
+          <div class="summary-section-title">Topic-by-Topic Revision Notes</div>
+          ${sectionsHtml}
+        </div>
+      `;
+    }
+
+    function getFlashcardKey(log, idx) {
+      return String(log.id ?? `${log.mistake}-${idx}`);
+    }
+
+    function renderFlashcardsDeck(matches, subjectLabel) {
+      const summaryOut = document.getElementById('atSummaryOutput');
+      const orderedMatches = currentFlashcardOrder
+        .map(key => matches.find((m, idx) => getFlashcardKey(m, idx) === key))
+        .filter(Boolean);
+
+      const allCards = orderedMatches.length === matches.length
+        ? orderedMatches
+        : matches;
+
+      const masteredInDeck = allCards.filter((m, idx) =>
+        masteredFlashcards.has(getFlashcardKey(m, idx))
+      ).length;
+
+      const visibleCards = hideMasteredFlashcards
+        ? allCards.filter((m, idx) => !masteredFlashcards.has(getFlashcardKey(m, idx)))
+        : allCards;
+
+      const cardsHtml = visibleCards.length > 0
+        ? visibleCards.map((m, idx) => {
+            const key = getFlashcardKey(m, idx);
+            const isMastered = masteredFlashcards.has(key);
+
+            return `
+              <div class="flashcard ${isMastered ? 'is-mastered' : ''}" data-card-key="${escapeHtml(key)}" onclick="toggleFlashcard(this)" title="Click to flip card">
+                <div>
+                  <div class="flashcard-top">
+                    <span class="flashcard-face-label" data-label>Card ${idx + 1} · Front (Mistake)</span>
+                    <button type="button" class="mastered-toggle-btn" onclick="event.stopPropagation(); toggleMasteredFlashcard('${escapeHtml(key)}')">
+                      ${isMastered ? '✓ Mastered' : 'Mark Mastered'}
+                    </button>
+                  </div>
+                  <div class="flashcard-body" data-body style="margin-top: 8px;">${escapeHtml(m.mistake)}</div>
+                </div>
+                <div class="flashcard-hint" data-front-text="${escapeHtml(m.mistake)}" data-back-text="${escapeHtml(m.lesson || 'No lesson noted.')}">Click card to flip to answer</div>
+              </div>
+            `;
+          }).join('')
+        : '<p class="empty-state" style="margin: 0;">All flashcards in this deck are marked as mastered! Click <strong>Unmastered Only</strong> again to view all cards.</p>';
+
+      summaryOut.innerHTML = `
+        <div class="at-summary-card">
+          <div class="flashcards-toolbar">
+            <div>
+              <strong>Flashcards Deck — ${escapeHtml(subjectLabel)}</strong>
+              <span class="at-pill" style="margin-left: 6px;">${masteredInDeck} / ${allCards.length} mastered</span>
+            </div>
+            <div class="flashcards-controls">
+              <button type="button" class="flashcard-action-btn secondary-btn ${hideMasteredFlashcards ? 'active-filter' : ''}" onclick="toggleHideMasteredFlashcards()">
+                ${hideMasteredFlashcards ? 'Showing Unmastered' : 'Unmastered Only'}
+              </button>
+              <button type="button" class="flashcard-action-btn secondary-btn" onclick="shuffleFlashcards()">Shuffle</button>
+              <button type="button" class="flashcard-action-btn" onclick="flipAllFlashcards()">Flip All</button>
+            </div>
+          </div>
+          <div class="flashcards-grid" id="flashcardsGrid">
+            ${cardsHtml}
+          </div>
+        </div>
+      `;
+    }
+
+    function toggleHideMasteredFlashcards() {
+      hideMasteredFlashcards = !hideMasteredFlashcards;
+      submitChatPrompt();
+    }
+
+    function shuffleFlashcards() {
+      const grid = document.getElementById('flashcardsGrid');
+      if (!grid) return;
+      const keys = [...grid.querySelectorAll('.flashcard')].map(el => el.dataset.cardKey);
+      for (let i = keys.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [keys[i], keys[j]] = [keys[j], keys[i]];
+      }
+      currentFlashcardOrder = keys;
+      submitChatPrompt();
+    }
+
+    function toggleMasteredFlashcard(key) {
+      if (masteredFlashcards.has(key)) {
+        masteredFlashcards.delete(key);
+      } else {
+        masteredFlashcards.add(key);
+      }
+      saveMasteredFlashcards();
+      submitChatPrompt();
+    }
+
+    function toggleFlashcard(cardEl, forceFlipped = null) {
+      const nextFlipped = forceFlipped !== null
+        ? forceFlipped
+        : !cardEl.classList.contains('is-flipped');
+
+      cardEl.classList.toggle('is-flipped', nextFlipped);
+      const labelEl = cardEl.querySelector('[data-label]');
+      const bodyEl = cardEl.querySelector('[data-body]');
+      const hintEl = cardEl.querySelector('.flashcard-hint');
+      const cardNum = [...cardEl.parentElement.children].indexOf(cardEl) + 1;
+
+      if (nextFlipped) {
+        labelEl.textContent = `Card ${cardNum} · Back (Lesson / Fix)`;
+        bodyEl.textContent = hintEl.dataset.backText;
+        hintEl.textContent = 'Click card to see mistake again';
+      } else {
+        labelEl.textContent = `Card ${cardNum} · Front (Mistake)`;
+        bodyEl.textContent = hintEl.dataset.frontText;
+        hintEl.textContent = 'Click card to flip to answer';
+      }
+    }
+
+    function flipAllFlashcards() {
+      const grid = document.getElementById('flashcardsGrid');
+      if (!grid) return;
+      const cards = [...grid.querySelectorAll('.flashcard')];
+      const anyFront = cards.some(c => !c.classList.contains('is-flipped'));
+      cards.forEach(c => toggleFlashcard(c, anyFront));
     }
 
     // ENERGY LINE STICKY NOTES
